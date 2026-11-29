@@ -660,7 +660,7 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
             <div className="sf-thanks">Thank you for choosing DNI Studios.</div>
             <div className="sf-co">DNI Ltd &middot; Registered in England &amp; Wales, no. 15630271 &middot; 78a Deacon Road, London NW2 5QJ</div>
           </div>
-          <span className="sf-web">dnianalytics.com</span>
+          <span className="sf-web">DNIanalytics.com</span>
         </footer>
       </article>
 
