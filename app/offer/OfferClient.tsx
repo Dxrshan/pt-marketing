@@ -104,8 +104,8 @@ type Discount = { id: string; label: string; mode: 'pct' | 'fixed'; value: numbe
 const DEFAULT_EXTRAS: Extra[] = []
 
 const FREE_SETUP: { t: string; d: string }[] = [
-  { t: 'Onboarding & data migration', d: 'We move your clients, packages and sessions across for you' },
-  { t: '1:1 setup call with the team', d: 'Your studio configured and live, together' },
+  { t: 'Onboarding & Data Migration', d: 'We move your clients, packages and sessions across for you' },
+  { t: '1:1 Setup Call with the Team', d: 'Your studio configured and live, together' },
 ]
 
 // Whole pounds by default (£441); pence only when there are some (£273.60).
