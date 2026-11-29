@@ -9,10 +9,10 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Personal Trainer Software Pricing & Plans',
-  description: 'Simple pricing for PT studios: one plan with every feature, from £59/month. Unlimited trainers and clients, 30-day money-back guarantee, no setup fees for founding studios.',
+  description: 'Simple pricing for PT studios: Solo £49/month (1 trainer) or Studio £99/month (unlimited trainers). Two months free when you pay yearly, free onboarding and setup, 30-day money-back guarantee.',
   alternates: { canonical: '/pricing' },
   openGraph: {
-    title: 'DNI Studios Pricing: one plan, every feature included', url: '/pricing', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
+    title: 'DNI Studios Pricing: Solo £49/month, Studio £99/month', url: '/pricing', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
     images: [{ url: '/og-image.png?v=4', width: 1200, height: 630, alt: 'DNI Studios' }],
   },
 }
@@ -26,7 +26,7 @@ export default function PricingPage() {
         crumb="Pricing"
         title="Simple pricing for"
         accent="PT studios."
-        intro="One plan with every feature. Unlimited trainers and clients, and no per-seat fees."
+        intro="Every feature on both plans. Solo for one trainer, Studio for your whole team, and no per-seat fees."
       />
       <div style={{ marginTop: -110 }}><PricingSection bare /></div>
       <PricingFaq />

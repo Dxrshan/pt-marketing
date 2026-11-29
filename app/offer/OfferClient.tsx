@@ -6,18 +6,23 @@ import SignaturePad, { SIGNATURE_PAD_CSS } from '../../components/SignaturePad'
 
 /* ─── Pricing data ─────────────────────────────────────────────────────── */
 
-const LIST_MONTHLY = 79
-
-const PLANS = {
-  monthly:   { label: 'Monthly',   months: 1,  rate: 79, off: null,      tag: null,           perk: 'Full price, maximum flexibility', term: 'Rolling monthly, no lock-in', period: 'per month' },
-  quarterly: { label: 'Quarterly', months: 3,  rate: 69, off: '13% OFF', tag: 'Most popular', perk: null,                             term: 'Billed every 3 months',   period: 'every 3 months' },
-  annual:    { label: 'Annual',    months: 12, rate: 59, off: '25% OFF', tag: 'Best value',   perk: 'Over 3 months free',             term: 'Billed once a year',      period: 'per year' },
+// Two plans, two billing options. Yearly = 12 months for the price of 10 (two months free).
+// Source of truth: dni-studio/docs/pricing.md. Keep the website, T&Cs and this page in step.
+const TIERS = {
+  solo:   { label: 'Solo',   monthly: 49, yearly: 490, who: '1 trainer, unlimited clients' },
+  studio: { label: 'Studio', monthly: 99, yearly: 990, who: 'Unlimited trainers & clients' },
 } as const
 
-type Term = keyof typeof PLANS
+type Tier = keyof typeof TIERS
 
-// What a plan keeps in the studio's pocket over a year, against monthly.
-const yearlySaving = (rate: number) => (LIST_MONTHLY - rate) * 12
+const BILLING = {
+  monthly: { label: 'Monthly', months: 1,  term: 'Rolling monthly, no lock-in', badge: null },
+  yearly:  { label: 'Yearly',  months: 12, term: 'Billed once a year',          badge: '2 months free' },
+} as const
+
+type Term = keyof typeof BILLING
+
+const priceFor = (tier: Tier, term: Term) => (term === 'yearly' ? TIERS[tier].yearly : TIERS[tier].monthly)
 
 const FEATURES: { name: string; detail: string; icon: keyof typeof FEATURE_ICONS }[] = [
   { name: 'Scheduling & calendar', detail: 'Bookings, calendar invites and automatic reminders', icon: 'calendar' },
@@ -41,6 +46,10 @@ const INCLUDED: { t: string; d: string }[] = [
   { t: 'Community & Leaderboards', d: 'Streaks that build loyalty' },
   { t: 'Unlimited Trainers & Clients', d: 'No per-seat fees. Ever.' },
 ]
+// Solo swaps the last item for what Solo actually covers.
+const includedFor = (tier: Tier) => tier === 'solo'
+  ? [...INCLUDED.slice(0, -1), { t: '1 Trainer, Unlimited Clients', d: 'No per-client fees. Ever.' }]
+  : INCLUDED
 
 // Feedback credit: £1 off the next bill per fix or new feature suggested, capped per month.
 const FEEDBACK_CREDIT = 1
@@ -91,9 +100,12 @@ type Status = 'charge' | 'waived' | 'removed'
 type Extra = { id: string; label: string; amount: number; list: number; qty: number; kind: Kind; status: Status; custom: boolean }
 type Discount = { id: string; label: string; mode: 'pct' | 'fixed'; value: number; scope: Kind }
 
-const DEFAULT_EXTRAS: Extra[] = [
-  { id: 'onboard', label: 'Onboarding & data migration',     amount: 149, list: 149, qty: 0, kind: 'once', status: 'charge', custom: false },
-  { id: 'call',    label: '1:1 setup call with the team',    amount: 39,  list: 39, qty: 0, kind: 'once', status: 'charge', custom: false },
+// No setup fees: onboarding, data migration and the setup call are included on every plan.
+const DEFAULT_EXTRAS: Extra[] = []
+
+const FREE_SETUP: { t: string; d: string }[] = [
+  { t: 'Onboarding & data migration', d: 'We move your clients, packages and sessions across for you' },
+  { t: '1:1 setup call with the team', d: 'Your studio configured and live, together' },
 ]
 
 // Whole pounds by default (£441); pence only when there are some (£273.60).
@@ -122,7 +134,7 @@ function studioCode(name: string) {
   const code = words.length >= 3 ? words.map(w => w[0]).join('') : words[0]
   return (code + (words[1] ?? '') + 'XXX').slice(0, 3)
 }
-function invoiceNumber(f: { studio: string; contact: string; email: string; postcode: string; term: Term; date: Date | null }) {
+function invoiceNumber(f: { studio: string; contact: string; email: string; postcode: string; term: string; date: Date | null }) {
   const d = f.date ?? new Date(0)
   const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0')
   const norm = (v: string) => v.trim().toLowerCase().replace(/\s+/g, '')
@@ -217,7 +229,8 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
 export type BankDetails = { bankName: string; sortCode: string; accountNumber: string; accountName: string }
 
 export default function OfferClient({ bank }: { bank: BankDetails }) {
-  const [term, setTerm] = useState<Term>('quarterly')
+  const [tier, setTier] = useState<Tier>('solo')
+  const [term, setTerm] = useState<Term>('monthly')
   const [extras, setExtras] = useState<Extra[]>(DEFAULT_EXTRAS)
   const [discounts, setDiscounts] = useState<Discount[]>([])
   const [feedbackOn, setFeedbackOn] = useState(false)
@@ -240,12 +253,21 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
     setIssuedAt(new Date())
   }, [])
 
-  const plan = PLANS[term]
-  const autoRef = issuedAt ? invoiceNumber({ studio, contact, email, postcode, term, date: issuedAt }) : ''
+  const bill = BILLING[term]
+  const plan = {
+    label: `${TIERS[tier].label} · ${bill.label}`,
+    tier: TIERS[tier].label,
+    months: bill.months,
+    term: bill.term,
+    total: priceFor(tier, term),
+    // Yearly saving against paying monthly for 12 months.
+    saving: term === 'yearly' ? TIERS[tier].monthly * 12 - TIERS[tier].yearly : 0,
+  }
+  const autoRef = issuedAt ? invoiceNumber({ studio, contact, email, postcode, term: `${tier}-${term}`, date: issuedAt }) : ''
 
   const totals = useMemo(() => {
-    const listSub = LIST_MONTHLY * plan.months
-    const termSaving = listSub - plan.rate * plan.months
+    const listSub = plan.total
+    const termSaving = plan.saving
     const charged = extras.filter(e => e.status === 'charge' && e.qty > 0)
     const recurringExtras = charged.filter(e => e.kind === 'recurring').reduce((s, e) => s + e.amount * e.qty, 0)
     const onceExtras = charged.filter(e => e.kind === 'once').reduce((s, e) => s + e.amount * e.qty, 0)
@@ -253,7 +275,7 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
     // Recurring discounts come off the recurring subtotal; one-off discounts
     // come off whatever is left on the first payment.
     // Feedback credits come off the subscription, capped per month of the term.
-    const recurringBase = listSub - termSaving + recurringExtras
+    const recurringBase = listSub + recurringExtras
     const discAmounts: Record<string, number> = {}
     let recurringDisc = 0
     for (const d of discounts.filter(d => d.scope === 'recurring')) {
@@ -349,7 +371,17 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
         <div className="sheet-body">
         <div className="parties">
           <section className="panel bt">
-            <h2 className="label">Prepared for</h2>
+            <div className="label-row">
+              <h2 className="label">Prepared for</h2>
+              {/* Plan size: sets the price used on the invoice below. */}
+              <div className="tier no-print" role="radiogroup" aria-label="Plan">
+                {(Object.keys(TIERS) as Tier[]).map(t => (
+                  <button key={t} type="button" role="radio" aria-checked={tier === t} className={`tier-opt ${tier === t ? 'on' : ''}`}
+                    onClick={() => setTier(t)} title={TIERS[t].who}>{TIERS[t].label}</button>
+                ))}
+              </div>
+              <span className="print-only label-tier">{TIERS[tier].label} plan</span>
+            </div>
             <dl>
               <div className="p-row">
                 <dd><input id="bt-studio" aria-label="Studio" className="p-input bt-studio" placeholder="Studio name" autoComplete="organization" value={studio} onChange={e => setStudio(e.target.value)} /></dd>
@@ -387,7 +419,7 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
                 </dd>
               </div>
               <div className="p-row"><dt>Issued</dt><dd>{issued || '—'}</dd></div>
-              <div className="p-row"><dt>Plan</dt><dd>{plan.label}</dd></div>
+              <div className="p-row"><dt>Plan</dt><dd>{plan.tier}</dd></div>
               <div className="p-row"><dt>Billing</dt><dd>{plan.term}</dd></div>
               <div className="p-row"><dt>Payment</dt><dd>Bank transfer</dd></div>
               <div className="p-row"><dt>Prepared by</dt><dd>Darshan Mashru</dd></div>
@@ -407,13 +439,13 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
                   <h2 className="th-title">Your plan</h2>
                   {/* Billing term switch, compact, in the header row. */}
                   <div className="seg no-print" role="radiogroup" aria-label="Billing term">
-                    {(Object.keys(PLANS) as Term[]).map(t => {
-                      const p = PLANS[t]
+                    {(Object.keys(BILLING) as Term[]).map(t => {
+                      const b = BILLING[t]
                       const on = term === t
                       return (
                         <button key={t} type="button" role="radio" aria-checked={on} className={`seg-opt ${on ? 'on' : ''}`} onClick={() => setTerm(t)}>
-                          <span className="seg-name">{p.label}</span>
-                          <span className="seg-price num">£{p.rate}{p.off ? <em>−{p.off.replace('% OFF', '%')}</em> : null}</span>
+                          <span className="seg-name">{b.label}</span>
+                          <span className="seg-price num">{gbp(priceFor(tier, t))}{b.badge ? <em>{b.badge}</em> : null}</span>
                         </button>
                       )
                     })}
@@ -424,14 +456,16 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
             <tbody>
               <tr>
                 <td>
-                  <div className="l-main">DNI Studios PT Portal + Client Portal</div>
-                  <div className="l-sub num">{`${plan.months} ${plan.months === 1 ? 'month' : 'months'} at ${gbp(plan.rate)} · Recurring`}</div>
+                  <div className="l-main">DNI Studios PT Portal + Client Portal <span className="opt-tag free-tag">{plan.tier} plan</span></div>
+                  <div className="l-sub num">{term === 'yearly'
+                    ? `${TIERS[tier].who} · 12 months for the price of 10 · Recurring`
+                    : `${TIERS[tier].who} · ${gbp(plan.total)} a month · Recurring`}</div>
                 </td>
                 <td className="qty-col num">1</td>
                 <td className="amt num">
-                  {gbp(plan.rate * plan.months)}
-                  {plan.rate < LIST_MONTHLY && (
-                    <div className="amt-note">Save {gbp((LIST_MONTHLY - plan.rate) * plan.months)}</div>
+                  {gbp(plan.total)}
+                  {plan.saving > 0 && (
+                    <div className="amt-note">Save {gbp(plan.saving)}</div>
                   )}
                 </td>
               </tr>
@@ -439,7 +473,7 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
               <tr className="incl-row">
                 <td colSpan={3}>
                     <ul className="l-incl" aria-label="Included">
-                    {INCLUDED.map(f => (
+                    {includedFor(tier).map(f => (
                       <li key={f.t}>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                         <span><b>{f.t}</b><span className="l-incl-d">{f.d}</span></span>
@@ -448,6 +482,17 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
                   </ul>
                 </td>
               </tr>
+
+              {FREE_SETUP.map(f => (
+                <tr key={f.t} className="compact included">
+                  <td>
+                    <div className="l-main">{f.t}<span className="opt-tag free-tag">Included</span></div>
+                    <div className="l-sub">{f.d}</div>
+                  </td>
+                  <td className="qty-col num">1</td>
+                  <td className="amt num"><span className="amt-free">Free</span></td>
+                </tr>
+              ))}
 
               {visibleExtras.map(x => (
                 <tr key={x.id} className={`compact ${x.status === 'removed' ? 'removed' : x.qty === 0 ? 'optional' : ''}`}>
@@ -563,7 +608,7 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
             </div>
             <div className="sum-card num">
               {/* Written out as a simple sum so anyone can follow it line by line. */}
-              <div className="sum-line"><span>{plan.label} plan{plan.months > 1 ? ` (${plan.months} months)` : ''}</span><span className="num">{gbp(plan.rate * plan.months)}</span></div>
+              <div className="sum-line"><span>{plan.tier} plan, {term === 'yearly' ? 'yearly' : 'monthly'}</span><span className="num">{gbp(plan.total)}</span></div>
               {totals.subtotal - totals.listSub > 0 && (
                 <div className="sum-line"><span>Add-ons</span><span className="num">{gbp(totals.subtotal - totals.listSub)}</span></div>
               )}
@@ -574,19 +619,6 @@ export default function OfferClient({ bank }: { bank: BankDetails }) {
                 <div className="tot-label">Total due today</div>
                 <span className="tot-num t-due-num num">{gbp(dueShown)}</span>
               </div>
-              {(feedbackOn || referralOn) && totals.nextBillLow < totals.recurringOngoing && (
-                <div className="sum-after">
-                  {totals.recurringOngoing !== dueShown && (
-                    <div className="sum-line"><span>Regular bill</span><span className="num">{gbp(totals.recurringOngoing)}</span></div>
-                  )}
-                  {feedbackOn && <div className="sum-line minus"><span>Feedback credit (max)</span><span className="num">−{gbp(FEEDBACK_CREDIT_CAP * plan.months)}</span></div>}
-                  {referralOn && <div className="sum-line minus"><span>Referral credit (1 referral)</span><span className="num">−{gbp(REFERRAL_CREDIT)}</span></div>}
-                  <div className="tot-inner sum-total">
-                    <div className="tot-label">After credits</div>
-                    <span className="tot-next-num num">{gbp(totals.nextBillLow)}</span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
           </div>
@@ -668,12 +700,12 @@ const CLAUSES = [
     'You confirm that you are entering into this agreement in the course of your business (including as a sole trader or independent personal trainer) and not as a consumer. Consumer protection legislation that applies only to consumers does not apply to this agreement.',
   ]},
   { num: '2.', title: 'Subscription, Fees & Payment', paras: [
-    'The Service is provided on a subscription basis at the price and billing cycle (monthly, quarterly or annual) stated in this proposal. We may change our prices by giving you at least 30 days’ written notice; any change applies from your next billing cycle after that notice, and you may cancel before it takes effect. All prices exclude VAT, which will be added where applicable.',
+    'The Service is provided on a subscription basis at the price and billing cycle (monthly or yearly) stated in this proposal. We may change our prices by giving you at least 30 days’ written notice; any change applies from your next billing cycle after that notice, and you may cancel before it takes effect. All prices exclude VAT, which will be added where applicable.',
     'Subscription fees are payable in advance at the start of each billing cycle. One-off fees are payable on acceptance of this proposal. Where any payment is more than 7 days overdue, we may suspend access to the Service until it is paid in full, and we may charge interest and compensation on late payments under the Late Payment of Commercial Debts (Interest) Act 1998.',
   ]},
   { num: '3.', title: 'Term, Cancellation & Refunds', paras: [
-    'This is a rolling agreement that renews automatically at the end of each billing cycle. You may cancel at any time by giving at least 14 days\' written notice before your next renewal date; cancellation takes effect at the end of the then-current billing period. No refunds are given for unused time in a billing period, including on annual and quarterly plans.',
-    'Money-back guarantee: if you cancel within 30 days of your first payment, we will refund the subscription fee from that first payment in full. One-off fees for onboarding, setup calls or custom work are non-refundable once that work has started.',
+    'This is a rolling agreement that renews automatically at the end of each billing cycle. You may cancel at any time by giving at least 14 days\' written notice before your next renewal date; cancellation takes effect at the end of the then-current billing period. No refunds are given for unused time in a billing period, including on yearly plans.',
+    'Money-back guarantee: if you cancel within 30 days of your first payment, we will refund the subscription fee from that first payment in full. Onboarding, data migration and the setup call are included free on every plan. Any one-off fees for custom work agreed separately are non-refundable once that work has started.',
   ]},
   { num: '4.', title: 'Your Responsibilities', paras: [
     'You are responsible for all activity under your account, for keeping login details secure, for the accuracy and lawfulness of all data you and your staff enter, and for ensuring your trainers and clients use the Service in line with these terms.',
@@ -815,6 +847,22 @@ body { background: #eceef1; }
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .panel .label::after { display: none; }
+.panel .label-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: -16px -18px 8px; padding: 8px 10px 8px 18px; min-height: 42px; box-sizing: border-box;
+  background: radial-gradient(140% 160% at 0% 0%, #30343c 0%, var(--steel-1) 35%, var(--steel-2) 75%, #0a0b0d 100%);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.panel .label-row .label { margin: 0; padding: 0; background: none; }
+.label-tier { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #e3e6ea; }
+/* Solo / Studio: small brushed-metal pill switch in the panel header. */
+.tier { display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.tier-opt { all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: #c9cdd3; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+.tier-opt:hover { color: #fff; background: rgba(255,255,255,.08); }
+.tier-opt.on { color: #111318; background: linear-gradient(180deg, #ffffff, #d9dde3); box-shadow: 0 4px 14px -4px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.9); }
+.tier-opt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.free-tag { color: #3d434c; background: #eef0f3; }
+.amt-free { color: #16a35a; font-weight: 700; letter-spacing: .01em; }
 .p-row {
   display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px;
   padding: 4px 0; border-top: 1px solid var(--line-soft); min-height: 32px;

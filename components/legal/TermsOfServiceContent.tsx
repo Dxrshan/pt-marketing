@@ -31,7 +31,9 @@ export default function TermsOfServiceContent() {
 
       <h2>5. Subscription, fees and renewal</h2>
       <ul>
+        <li>We offer two plans: <strong>Solo</strong> (one trainer, unlimited clients) at £49 a month or £490 a year, and <strong>Studio</strong> (unlimited trainers and clients) at £99 a month or £990 a year. Billing is <strong>monthly or yearly</strong> only; yearly billing includes two months free.</li>
         <li>Fees, billing frequency and any promotional rate are those shown when you subscribe.</li>
+        <li>There are <strong>no setup fees</strong>. Onboarding, data migration and a setup call are included free.</li>
         <li>Fees are stated <strong>exclusive of VAT</strong>, which is added where applicable.</li>
         <li>Subscriptions <strong>renew automatically</strong> at the end of each term unless cancelled before the renewal date.</li>
         <li><strong>30-day money-back guarantee.</strong> If you cancel within 30 days of your first payment, we will refund that first payment in full. No reason is needed; email us to request it.</li>

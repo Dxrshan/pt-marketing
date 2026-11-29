@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { XMAS, xmasSaleOn, xmasThemeOn } from '../lib/season'
+import { xmasSaleOn, xmasThemeOn } from '../lib/season'
 
 /* Luxury, subtle Christmas: soft snow, and a slim sale banner. Off after the season. */
 
@@ -73,10 +73,10 @@ export function XmasBanner() {
     <div className="xmas-banner" role="region" aria-label="Christmas sale">
       <a href="/#waitlist" className="xmas-banner-link">
         <span className="xmas-star" aria-hidden="true">✦</span>
-        <span className="xmas-gold">Christmas sale</span>
+        <span className="xmas-gold">This Christmas</span>
         <span className="xmas-sep" aria-hidden="true">·</span>
-        <span className="xmas-long">Free onboarding &amp; data migration <span className="xmas-dim">(worth £{XMAS.onboardingWorth})</span> when you join before 31 Dec</span>
-        <span className="xmas-short">Free onboarding before 31 Dec</span>
+        <span className="xmas-long">Free onboarding, data migration &amp; setup call <span className="xmas-dim">on every plan</span>, from £49/month</span>
+        <span className="xmas-short">Free onboarding, from £49/mo</span>
         <span className="xmas-cta">Book a demo →</span>
       </a>
       <button type="button" className="xmas-close" aria-label="Dismiss" onClick={() => { setHidden(true); try { sessionStorage.setItem('dni-xmas-banner', 'closed') } catch {} }}>×</button>
@@ -90,7 +90,7 @@ export function XmasSaleNote({ style }: { style?: React.CSSProperties }) {
   if (!sale) return null
   return (
     <div className="xmas-note" style={style}>
-      <span aria-hidden="true">✦</span> Christmas sale: free onboarding &amp; data migration (worth £{XMAS.onboardingWorth}) until 31 Dec
+      <span aria-hidden="true">✦</span> Free onboarding, data migration &amp; setup call on every plan · Yearly gets 2 months free
     </div>
   )
 }
