@@ -181,22 +181,14 @@ export function PhoneDemo() {
     <div style={{ display: 'flex', justifyContent: 'center', marginTop: 22 }}>
       <motion.div
         initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }}
-        style={{ width: 210, padding: 8, borderRadius: 34, background: 'linear-gradient(160deg,#3a3e46,#15171c)', boxShadow: '0 30px 60px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.2)' }}
+        style={{ width: 240, padding: 3, borderRadius: 44, background: 'linear-gradient(135deg,#d6d9de 0%,#8b9098 18%,#f1f2f4 34%,#5b6068 58%,#b3b7be 82%,#70757c 100%)', boxShadow: '0 40px 80px -24px rgba(0,0,0,.95)' }}
       >
-        <div style={{ borderRadius: 27, background: '#0d0f12', padding: '18px 14px 16px', border: '1px solid rgba(255,255,255,0.06)' }}>
-          <div style={{ width: 60, height: 6, borderRadius: 6, background: '#1f2228', margin: '0 auto 14px' }} />
-          <div style={{ fontSize: 11, color: '#8c929b' }}>Good morning, Sarah</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 6 }}>
-            <span className="steel-text" style={{ fontSize: 30, fontWeight: 800 }}>14</span>
-            <span style={{ fontSize: 11, color: '#c3c8cf' }}>day streak</span>
+        <div style={{ borderRadius: 41, padding: 7, background: '#050506' }}>
+          <div style={{ position: 'relative', borderRadius: 34, overflow: 'hidden', aspectRatio: '390 / 844', background: '#eef1f6' }}>
+            {/* Real screenshot of the live client app (demo data). */}
+            <img src="/client-app.webp" alt="The DNI Studios client app: weekly streak, trainer, meal plan and next workout" width={390} height={844} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div aria-hidden="true" style={{ position: 'absolute', top: 7, left: '50%', transform: 'translateX(-50%)', width: 70, height: 20, borderRadius: 12, background: '#000' }} />
           </div>
-          {[['Today', 'Upper body · 45 min'], ['Nutrition', '1,840 / 2,100 kcal'], ['Wellness', 'Sleep 8h · Energy 4/5']].map(([k, v], i) => (
-            <div key={k} style={{ marginTop: 10, padding: '9px 10px', borderRadius: 11, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ fontSize: 9.5, color: '#6b717b' }}>{k}</div>
-              <div style={{ fontSize: 11.5, fontWeight: 650, color: '#e8eaee', marginTop: 2 }}>{v}</div>
-              {i === 1 && <div style={{ height: 3, borderRadius: 3, marginTop: 6, background: 'rgba(255,255,255,0.08)' }}><motion.div initial={{ width: 0 }} whileInView={{ width: '88%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3, ease: EASE }} style={{ height: '100%', borderRadius: 3, background: 'linear-gradient(90deg,#9aa0a8,#fff)' }} /></div>}
-            </div>
-          ))}
         </div>
       </motion.div>
     </div>
