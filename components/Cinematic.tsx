@@ -157,7 +157,9 @@ export function CineHero() {
   const textScale = useTransform(scrollYProgress, [0, 0.3], reduce ? [1, 1] : [1, 1.12])
   const [markH, setMarkH] = useState(240)
   useEffect(() => {
-    const set = () => setMarkH(Math.round(Math.min(Math.max(window.innerHeight * 0.26, 110), 300, window.innerWidth * 0.36)))
+    // Width changes only: iOS fires resize when the toolbar shows/hides, which made the logo jump.
+    let lastW = 0
+    const set = () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; setMarkH(Math.round(Math.min(Math.max(window.innerHeight * 0.26, 110), 300, window.innerWidth * 0.36))) }
     set(); window.addEventListener('resize', set)
     return () => window.removeEventListener('resize', set)
   }, [])
@@ -190,10 +192,10 @@ export function CineHero() {
             Studio software for personal trainers
           </div>
           <h1 style={{ fontSize: 'clamp(52px, 9.5vw, 150px)', fontWeight: 800, letterSpacing: '-0.055em', lineHeight: 0.92, marginTop: 18 }}>
-            <span className="steel-text hero-in hero-in-line" style={{ display: 'block', animationDelay: '.7s' }}>
+            <span className="steel-text hero-in hero-in-line" style={{ display: 'block', animationDelay: '.2s' }}>
               Run your studio.
             </span>
-            <span className="hero-in hero-in-line" style={{ display: 'block', animationDelay: '.95s' }}>
+            <span className="hero-in hero-in-line" style={{ display: 'block', animationDelay: '.3s' }}>
               <RotatingWord />
             </span>
           </h1>
@@ -278,6 +280,12 @@ function Word({ w, i, n, p }: { w: string; i: number; n: number; p: MotionValue<
 }
 
 export function Statement() {
+  const narrow = useNarrow()
+  return narrow ? <StatementTouch /> : <StatementScrub />
+}
+
+/** Desktop: words light up as you scroll. */
+function StatementScrub() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const words = STATEMENT.split(' ')
@@ -288,6 +296,31 @@ export function Statement() {
           {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} p={p} />)}
         </p>
       </div>
+    </section>
+  )
+}
+
+/** Phones: no sticky + scroll-scrubbing (iOS toolbar resizes made words jump).
+ *  Words light up in sequence once, when the paragraph comes into view. */
+function StatementTouch() {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [lit, setLit] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLit(true); io.disconnect() } }, { threshold: 0.45 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const words = STATEMENT.split(' ')
+  return (
+    <section style={{ padding: '22vh 6vw', background: 'radial-gradient(ellipse 80% 50% at 50% 50%, #111317, #050607 70%)' }}>
+      <p ref={ref} style={{ fontSize: 'clamp(32px, 5vw, 80px)', fontWeight: 750, letterSpacing: '-0.04em', lineHeight: 1.08, color: '#f2f3f5' }}>
+        {words.map((w, i) => {
+          const highlight = ['group', 'chat,', 'spreadsheet', 'five', 'apps.'].includes(w)
+          return <span key={i} className={'stmt-word' + (lit ? '' : ' dim')} style={{ transitionDelay: lit ? `${i * 45}ms` : '0ms' }}><span className={highlight ? 'spectrum-text' : undefined} style={highlight ? { animation: 'none' } : undefined}>{w}</span> </span>
+        })}
+      </p>
     </section>
   )
 }

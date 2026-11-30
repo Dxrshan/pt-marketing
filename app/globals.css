@@ -422,13 +422,14 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Hero entrance — plain CSS so it starts on first paint instead of waiting for JS. */
 .hero-in { animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
-.hero-in-mark { animation-name: hero-mark; animation-duration: 1.6s; }
-.hero-in-eyebrow { animation-name: hero-eyebrow; animation-duration: 1.6s; animation-delay: .5s; letter-spacing: 0.32em; }
-.hero-in-line { animation-name: hero-line; animation-duration: 1.3s; }
-.hero-in-cta { animation-name: hero-cta; animation-duration: 1s; animation-delay: 1.35s; }
-@keyframes hero-mark { from { opacity: 0; transform: scale(0.7); filter: blur(18px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes hero-eyebrow { from { opacity: 0; letter-spacing: 0.6em; } to { opacity: 1; letter-spacing: 0.32em; } }
-@keyframes hero-line { from { opacity: 0; transform: translateY(40px); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-in-mark { animation-name: hero-mark; animation-duration: .8s; }
+.hero-in-eyebrow { animation-name: hero-eyebrow; animation-duration: .7s; animation-delay: .15s; letter-spacing: 0.32em; }
+.hero-in-line { animation-name: hero-line; animation-duration: .7s; }
+.hero-in-cta { animation-name: hero-cta; animation-duration: .6s; animation-delay: .4s; }
+/* Opacity + transform only: GPU-composited, no blur/letter-spacing repaints on phones. */
+@keyframes hero-mark { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes hero-eyebrow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-line { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hero-cta { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ── Christmas (luxury, subtle) ─────────────────────────────────────── */
@@ -482,3 +483,7 @@ html[data-xmas-banner] .scroll-hint { display: none !important; }
 @media (max-width: 900px) { .xmas-baubles { display: none; } }
 @media (max-width: 640px) { html[data-xmas-banner] .cine-stage { padding-top: 96px; } }
 @media (prefers-reduced-motion: reduce) { .xmas-bulb, .xmas-bauble { animation: none; } }
+
+/* Statement on phones: words reveal once on enter (no scroll-linked repaint). */
+.stmt-word { transition: opacity .5s ease; }
+.stmt-word.dim { opacity: .14; }

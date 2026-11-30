@@ -23,7 +23,13 @@ export function Snowfall() {
     const small = innerWidth < 700
     // Phones: lower resolution and fewer flakes, so scrolling stays smooth.
     const dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
-    const resize = () => { w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px' }
+    // Only re-allocate on width change or growth: iOS fires resize as the toolbar
+    // shows/hides mid-scroll, and clearing the canvas then caused a visible stutter.
+    const resize = () => {
+      const nw = innerWidth * dpr, nh = Math.max(innerHeight, screen.height || 0) * dpr
+      if (nw === w && nh <= h) return
+      w = c.width = nw; h = c.height = nh; c.style.width = innerWidth + 'px'; c.style.height = nh / dpr + 'px'
+    }
     resize(); window.addEventListener('resize', resize)
     // One soft flake drawn once, then stamped for every flake (no per-frame gradients).
     const sprite = document.createElement('canvas'); sprite.width = sprite.height = 32
@@ -56,7 +62,7 @@ export function Snowfall() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); document.removeEventListener('visibilitychange', onVis) }
   }, [theme])
   if (!theme) return null
-  return <canvas ref={ref} aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: 90, pointerEvents: 'none' }} />
+  return <canvas ref={ref} aria-hidden="true" style={{ position: 'fixed', top: 0, left: 0, zIndex: 90, pointerEvents: 'none' }} />
 }
 
 /** Slim gold-edged banner above the nav while the sale is on. Dismissible. */
