@@ -601,10 +601,22 @@ function OneAppVisual() {
     { n: 'whatsapp', x: -150, y: -10 }, { n: 'excel', x: -112, y: 70 }, { n: 'calendar', x: -92, y: -78 }, { n: 'gmail', x: -30, y: -100 },
     { n: 'notes', x: 30, y: -100 }, { n: 'outlook', x: 92, y: -78 }, { n: 'messages', x: 150, y: -10 }, { n: 'bank', x: 112, y: 70 },
   ]
+  // Fit the ring to the card: on phones ±150px put the side icons outside it (clipped,
+  // flying in from off-card). k shrinks the whole layout so every icon stays inside.
+  const box = useRef<HTMLDivElement>(null)
+  const [k, setK] = useState(0)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => setK(Math.max(0.3, Math.min(1, (el.clientWidth / 2 - 32) / (150 * 1.25))))
+    fit()
+    const ro = new ResizeObserver(fit); ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div style={{ position: 'relative', width: '100%', height: 230, marginTop: 20 }}>
-      {tools.map((t, i) => (
-        <motion.div key={t.n} initial={{ x: t.x * 1.25, y: t.y * 1.25, opacity: 1, scale: 1 }} whileInView={{ x: [t.x * 1.25, 0, t.x], y: [t.y * 1.25, 0, t.y], opacity: [1, 0, 1], scale: [1, 0.4, 0.86] }} viewport={{ once: true, margin: '-60px' }}
+    <div ref={box} style={{ position: 'relative', width: '100%', height: 230, marginTop: 20 }}>
+      {k > 0 && tools.map((t, i) => (
+        <motion.div key={t.n} initial={{ x: t.x * 1.25 * k, y: t.y * 1.25, opacity: 1, scale: 1 }} whileInView={{ x: [t.x * 1.25 * k, 0, t.x * k], y: [t.y * 1.25, 0, t.y], opacity: [1, 0, 1], scale: [1, 0.4, 0.86] }} viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 2.2, times: [0, 0.45, 1], delay: 0.6 + i * 0.08, ease: [0.7, 0, 0.3, 1] }}
           style={{ position: 'absolute', left: '50%', top: '50%', marginLeft: -27, marginTop: -27, width: 54, height: 54 }}>
           <ToolIcon kind={t.n} />
