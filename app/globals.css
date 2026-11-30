@@ -496,3 +496,10 @@ html[data-xmas-banner] .scroll-hint { display: none !important; }
   margin: -0.04em -0.08em -0.2em -0.02em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+
+/* iOS Safari can still pan sideways with overflow-x: clip on the root (and older
+   iOS ignores clip). hidden on <html> propagates to the viewport, so sticky scenes
+   keep working, and wide marquee/word bands can never be dragged horizontally. */
+html { overflow-x: hidden; overscroll-behavior-x: none; }
+.marquee, .marquee-track { touch-action: pan-y; }
+@supports not (overflow: clip) { main, section { overflow-x: hidden; } }
