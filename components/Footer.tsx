@@ -1,5 +1,12 @@
 'use client'
 import BrandLogo from './BrandLogo'
+const SOCIALS = [
+  { label: 'Instagram', url: 'https://www.instagram.com/dni_studios/',
+    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg> },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@dni.studios',
+    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.2c-1.5.1-2.8-.4-4-1.2v6.1c0 3.5-2.5 5.8-5.6 5.8A5.6 5.6 0 0 1 5.4 15.4c0-3.4 3-6 6.6-5.4v3.4c-1.6-.5-3.2.5-3.2 2.1 0 1.3 1 2.3 2.3 2.3 1.4 0 2.3-.9 2.3-2.6V3h3.2z" /></svg> },
+]
+
 export default function Footer() {
 
   // Go to the sign-up form: scroll if it's on this page, otherwise open it on the home page.
@@ -38,6 +45,13 @@ export default function Footer() {
             <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.45)', lineHeight: 1.7, maxWidth: 300, marginTop: 20 }}>
               Studio software for personal trainers who are serious about their business.
             </p>
+            <div style={{ display: 'flex', gap: 10, marginTop: 22 }}>
+              {SOCIALS.map(s => (
+                <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DNI Studios on ${s.label}`} className="social-btn">
+                  {s.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           {COLS.map(col => (
@@ -71,6 +85,9 @@ export default function Footer() {
       </div>
 
       <style>{`
+        .social-btn { width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+          color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); transition: color .2s, background .2s, border-color .2s; }
+        .social-btn:hover { color: #fff; background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); }
         @media (max-width: 760px) {
           .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 36px 24px !important; }
           .footer-grid > div:first-child { grid-column: 1 / -1; }
