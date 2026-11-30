@@ -487,3 +487,12 @@ html[data-xmas-banner] .scroll-hint { display: none !important; }
 /* Statement on phones: words reveal once on enter (no scroll-linked repaint). */
 .stmt-word { transition: opacity .5s ease; }
 .stmt-word.dim { opacity: .14; }
+
+/* Gradient text is painted only inside its box, and with tight line-heights that box
+   stops above descenders (g, y, p) and right-side overhangs. Grow the paint area,
+   then pull layout back so nothing moves. */
+.gradient-text, .sheen-text, .gradient-text-blue, .steel-text, .stat-value, .spectrum-text, .tint-text, .xmas-gold {
+  padding: 0.04em 0.08em 0.2em 0.02em;
+  margin: -0.04em -0.08em -0.2em -0.02em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
