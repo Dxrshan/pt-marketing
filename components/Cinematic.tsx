@@ -546,7 +546,7 @@ function TrialVisual() {
   )
 }
 
-/* One app: five scattered tools pull into one tile. */
+/* One app: six scattered tools pull into one tile. */
 // The tools a PT juggles today, drawn as their app icons in the real brand colours.
 // Used only to show what DNI replaces, never to suggest a partnership.
 function ToolIcon({ kind }: { kind: string }) {
@@ -580,8 +580,6 @@ function ToolIcon({ kind }: { kind: string }) {
         <rect x="4" y="11" width="18" height="17" rx="2.5" fill="#0F78D4" stroke="#fff" strokeOpacity=".25" />
         <ellipse cx="13" cy="19.5" rx="4.6" ry="5.4" fill="none" stroke="#fff" strokeWidth="2.4" />
       </svg>)
-    case 'messages': return tile('linear-gradient(180deg,#65f784,#0bbd2a)',
-      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 5.5c-7 0-12.5 4.4-12.5 9.8 0 3 1.6 5.6 4.2 7.4-.2 1.6-1 3-2.3 4.1 2.5.1 4.8-.7 6.4-2 1.3.3 2.7.4 4.2.4 7 0 12.5-4.4 12.5-9.9S23 5.5 16 5.5z" fill="#fff" /></svg>)
     case 'calendar': return tile('#ffffff',
       <div style={{ textAlign: 'center', lineHeight: 1, fontFamily: '-apple-system, Inter, sans-serif' }}><div style={{ fontSize: 9, fontWeight: 700, color: '#ff3b30', letterSpacing: '.04em' }}>FRI</div><div style={{ fontSize: 27, fontWeight: 300, color: '#111', marginTop: 1 }}>27</div></div>)
     case 'notes': return tile('#ffffff',
@@ -592,9 +590,12 @@ function ToolIcon({ kind }: { kind: string }) {
 }
 
 function OneAppVisual() {
+  // Six tools in an even ring around the DNI tile: inboxes up top, chat and calendar
+  // either side, spreadsheet and notes below.
   const tools = [
-    { n: 'whatsapp', x: -150, y: -10 }, { n: 'excel', x: -112, y: 70 }, { n: 'calendar', x: -92, y: -78 }, { n: 'gmail', x: -30, y: -100 },
-    { n: 'notes', x: 30, y: -100 }, { n: 'outlook', x: 92, y: -78 }, { n: 'messages', x: 150, y: -10 }, { n: 'bank', x: 112, y: 70 },
+    { n: 'gmail', x: -78, y: -82 }, { n: 'outlook', x: 78, y: -82 },
+    { n: 'whatsapp', x: -150, y: 0 }, { n: 'calendar', x: 150, y: 0 },
+    { n: 'excel', x: -78, y: 82 }, { n: 'notes', x: 78, y: 82 },
   ]
   // Fit the ring to the card: on phones ±150px put the side icons outside it (clipped,
   // flying in from off-card). k shrinks the whole layout so every icon stays inside.
@@ -650,7 +651,7 @@ export function BigNumbers() {
           <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={30} duration={2} />} unit="days" label="money-back guarantee" sub="Every feature from day one. Not for you? Cancel within 30 days for a full refund of your subscription.">
             <TrialVisual />
           </StatCard>
-          <StatCard tone="amber" span={7} delay={0.2} num={<Counter to={1} duration={1.2} />} unit="app" label="instead of eight" sub="No more spreadsheets, WhatsApp threads, inboxes, notes apps and separate calendars. Bookings, payments, programmes, check-ins and chat, all in one place.">
+          <StatCard tone="amber" span={7} delay={0.2} num={<Counter to={1} duration={1.2} />} unit="app" label="instead of six" sub="No more spreadsheets, WhatsApp threads, inboxes, notes apps and separate calendars. Bookings, payments, programmes, check-ins and chat, all in one place.">
             <OneAppVisual />
           </StatCard>
         </div>
