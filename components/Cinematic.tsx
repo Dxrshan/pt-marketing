@@ -485,7 +485,7 @@ function SetupVisual() {
 }
 
 /* Seats: a crowd of trainers, every one of them free. */
-// Trainer avatars: headshots cropped from free Unsplash gym photos (Unsplash licence),
+// Trainer avatars: camera-facing headshots cropped from free Unsplash photos (Unsplash licence),
 // self-hosted in /public/trainers. If one fails to load, that circle falls back to initials.
 const TRAINER_PHOTOS = Array.from({ length: 12 }, (_, i) => `t${i}`)
 function TrainerAvatar({ id, initials, hue, hue2 }: { id: string; initials: string; hue: string; hue2: string }) {
