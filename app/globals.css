@@ -237,9 +237,11 @@ body {
 
 /* ── Marquee ───────────────────────────────────────────────────────── */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.marquee-track { display: flex; width: max-content; gap: 14px; animation: marquee 38s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; gap: 14px; animation: marquee 38s linear infinite; will-change: transform; }
+/* Pause on hover only where a real mouse exists — on phones a touch leaves :hover
+   stuck on, which froze the bands until the page was reloaded. */
+@media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
 /* ── Misc ──────────────────────────────────────────────────────────── */
 .section-divider { width: 48px; height: 2px; margin: 0 auto; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--steel-2), transparent); }
@@ -401,7 +403,21 @@ hr.gradient-hr { border: none; height: 1px; background: linear-gradient(90deg, t
 /* ── Designer details ──────────────────────────────────────────────── */
 .mono { font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace; }
 .eyebrow { font-family: var(--font-mono), ui-monospace, monospace; font-weight: 500; letter-spacing: .16em; }
-.outline-text { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.28); }
+/* Outlined words in the word bands. -webkit-text-stroke traces the overlapping shapes
+   inside bold variable-font letters, which showed as lines through the words (Safari and
+   Chrome alike). Instead the letters are filled with the band's background and the
+   outline is a 1.5px ring of shadows around each letter's solid shape — inner overlaps
+   can't show, and it renders the same everywhere. */
+.outline-text {
+  color: #050607; -webkit-text-stroke: 0;
+  text-shadow:
+    1.5px 0 0 #4a4d55, -1.5px 0 0 #4a4d55, 0 1.5px 0 #4a4d55, 0 -1.5px 0 #4a4d55,
+    1.06px 1.06px 0 #4a4d55, -1.06px 1.06px 0 #4a4d55, 1.06px -1.06px 0 #4a4d55, -1.06px -1.06px 0 #4a4d55;
+}
+/* Phones: at this size the narrow gaps inside bold e / s / a are thinner than the
+   outline, so their edges merge into what looks like a line struck through the word.
+   Use a soft solid ghost fill there instead. */
+@media (max-width: 768px) { .outline-text { color: #2a2d34; text-shadow: none; } }
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 .magnetic { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .25s ease !important; will-change: transform; }
 html.lenis, html.lenis body { height: auto; }
