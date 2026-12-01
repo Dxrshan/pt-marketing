@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SectionHead, Icon, Reveal } from './fx'
 import { XmasSaleNote } from './Christmas'
-import { useCountry, INDIA_PLAN, rupees } from '../lib/country'
+import { useCountry, PRICES, money } from '../lib/country'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -22,7 +22,6 @@ const PLANS = [
   { id: 'studio', name: 'Studio', audience: 'For studios & teams', who: 'Your whole team: unlimited trainers, unlimited clients', monthly: 99, yearly: 990, featured: true },
 ] as const
 
-const pounds = (n: number) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
 
 const INCLUDED = [
   'Unlimited clients & sessions',
@@ -39,7 +38,8 @@ const INCLUDED = [
 
 export default function PricingSection({ bare = false }: { bare?: boolean }) {
   const [term, setTerm] = useState<Term>('monthly')
-  const india = useCountry() === 'IN'
+  const country = useCountry()
+  const india = country === 'IN'
 
   return (
     <section id="pricing" style={{ padding: '140px 24px', position: 'relative', overflow: 'hidden' }}>
@@ -48,15 +48,13 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
       <div style={{ maxWidth: 920, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         {!bare && <SectionHead
           eyebrow="Founding pricing"
-          title={india ? 'One plan.' : 'Two plans.'}
+          title="Two plans."
           accent="Every feature included."
-          sub={india
-            ? 'For PTs and studios in India. Unlimited trainers and clients, rolling monthly, cancel any time. No setup fees, no per-seat fees, no surprises.'
-            : 'Training clients on your own? Pick Solo. Running a studio with a team? Pick Studio. No setup fees, no per-seat fees, no surprises.'}
+          sub="Training clients on your own? Pick Solo. Running a studio with a team? Pick Studio. No setup fees, no per-seat fees, no surprises."
         />}
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 28 }}>
-          {!india && <XmasSaleNote />}
+          <XmasSaleNote />
           {/* Referral offer: pricing page only, styled like the sale note. */}
           {bare && !india && (
             <div className="xmas-note referral-note">
@@ -66,29 +64,6 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
           )}
         </div>
 
-        {/* Both versions stay mounted and are shown/hidden: unmounting the cards
-            mid-animation when the country switches crashed framer-motion. */}
-        <div style={{ display: india ? 'block' : 'none' }}>
-          {/* India: one plan, rolling monthly. */}
-          <Reveal delay={0.15} style={{ maxWidth: 520, margin: '48px auto 0' }}>
-            <div className="spectrum-ring" style={{ borderRadius: 26 }}>
-              <div className="pricing-featured" style={{ borderRadius: 25, padding: '34px 32px 30px', display: 'flex', flexDirection: 'column', background: 'radial-gradient(120% 120% at 0% 0%, #1d2026 0%, #111317 45%, #0b0c0f 100%)' }}>
-                <div style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--steel-3)' }}>India plan</div>
-                <div className="plan-audience" style={{ fontSize: 'clamp(26px, 3.2vw, 32px)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginTop: 8 }}>For PTs &amp; studios</div>
-                <div style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.78)', marginTop: 8 }}>{INDIA_PLAN.label}</div>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 18 }}>
-                  <span className="steel-text" style={{ fontSize: 60, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>{rupees(INDIA_PLAN.monthly)}</span>
-                  <span style={{ fontSize: 16, color: 'var(--text-muted)' }}>/month</span>
-                </div>
-                <div style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 8 }}>Rolling monthly · cancel any time</div>
-                <a href="/#waitlist" className="btn-spectrum" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 16, borderRadius: 14, fontSize: 15.5, textDecoration: 'none', marginTop: 26 }}>
-                  Book a demo <Icon name="arrow" size={17} />
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-        <div style={{ display: india ? 'none' : 'block' }}>
         {/* Billing toggle with sliding pill */}
         <Reveal delay={0.1} style={{ display: 'flex', justifyContent: 'center', marginTop: 48 }}>
           <div role="radiogroup" aria-label="Billing term" style={{ display: 'inline-flex', padding: 5, borderRadius: 999, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)' }}>
@@ -112,7 +87,8 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
         {/* Two plan cards; Studio carries the ring of light. */}
         <div className="plan-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, marginTop: 34, alignItems: 'stretch' }}>
           {PLANS.map((p, i) => {
-            const price = term === 'yearly' ? p.yearly : p.monthly
+            const pr = PRICES[country][p.id]
+            const price = term === 'yearly' ? pr.yearly : pr.monthly
             const card = (
               <div className="pricing-featured" style={{ borderRadius: 25, padding: '34px 32px 30px', height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column',
                 background: p.featured ? 'radial-gradient(120% 120% at 0% 0%, #1d2026 0%, #111317 45%, #0b0c0f 100%)' : 'linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))',
@@ -126,15 +102,15 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
                       initial={{ y: 50, opacity: 0, filter: 'blur(8px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }} exit={{ y: -50, opacity: 0, filter: 'blur(8px)' }}
                       transition={{ duration: 0.5, ease: EASE }}
                       className="steel-text" style={{ fontSize: 68, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
-                      {pounds(price)}
+                      {money(price, country)}
                     </motion.span>
                   </AnimatePresence>
                   <span style={{ fontSize: 16, color: 'var(--text-muted)' }}>{term === 'yearly' ? '/year' : '/month'}</span>
                 </div>
                 <div style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 8, minHeight: 21 }}>
                   {term === 'yearly'
-                    ? <>Billed once a year · <span style={{ color: '#8ff0bf' }}>save {pounds(p.monthly * 12 - p.yearly)}</span></>
-                    : <>Billed monthly · or {pounds(p.yearly)}/year, 2 months free</>}
+                    ? <>Billed once a year · <span style={{ color: '#8ff0bf' }}>save {money(pr.monthly * 12 - pr.yearly, country)}</span></>
+                    : <>Billed monthly · or {money(pr.yearly, country)}/year, 2 months free</>}
                 </div>
                 <div style={{ flex: 1 }} />
                 <a href="/#waitlist" className={p.featured ? 'btn-spectrum' : 'btn-ghost'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 16, borderRadius: 14, fontSize: 15.5, textDecoration: 'none', marginTop: 26 }}>
@@ -149,8 +125,7 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
             )
           })}
         </div>
-        </div>
-        <p style={{ fontSize: 13, color: 'var(--text-subtle)', textAlign: 'center', marginTop: 16 }}>Free onboarding, data migration &amp; setup call · 30-day money-back guarantee · No lock-in{india ? '' : ' · Prices exclude VAT'}</p>
+        <p style={{ fontSize: 13, color: 'var(--text-subtle)', textAlign: 'center', marginTop: 16 }}>Free onboarding, data migration &amp; setup call · 30-day money-back guarantee · No lock-in{india ? ' · No GST added · No extra SMS or WhatsApp charges' : ' · Prices exclude VAT'}</p>
 
         {/* Everything included, on both plans */}
         <Reveal delay={0.2} style={{ marginTop: 22 }}>

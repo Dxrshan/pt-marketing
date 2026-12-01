@@ -7,9 +7,16 @@ export type Country = 'UK' | 'IN'
 const KEY = 'dni-country'
 const EVT = 'dni-country-change'
 
-// India pricing: one plan, rolling monthly (≈ £80/month). Source of truth for the site.
-export const INDIA_PLAN = { monthly: 9999, label: 'Unlimited trainers & clients' }
-export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN')
+// Plan prices per country. India is priced for the Indian market (local PT/gym
+// software runs ~₹300–₹3,500/month), not converted from sterling. Yearly = 12 months
+// for the price of 10 in both — the norm in both markets.
+export const PRICES = {
+  UK: { solo: { monthly: 49, yearly: 490 },     studio: { monthly: 99, yearly: 990 } },
+  IN: { solo: { monthly: 1499, yearly: 14990 }, studio: { monthly: 3999, yearly: 39990 } },
+} as const
+export const money = (n: number, c: Country) => c === 'IN'
+  ? '₹' + n.toLocaleString('en-IN')
+  : '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
 
 function detect(): Country {
   try {
@@ -41,7 +48,3 @@ export function useCountry(): Country {
   return c
 }
 
-// Text that differs by country, usable from server components.
-export function ByCountry({ uk, india }: { uk: string; india: string }) {
-  return useCountry() === 'IN' ? india : uk
-}

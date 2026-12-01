@@ -6,7 +6,6 @@ import PricingFaq from '@/components/PricingFaq'
 import EmailCaptureSection from '@/components/EmailCaptureSection'
 import Footer from '@/components/Footer'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
-import { ByCountry } from '@/lib/country'
 
 export const metadata: Metadata = {
   title: 'Personal Trainer Software Pricing & Plans',
@@ -27,7 +26,7 @@ export default function PricingPage() {
         crumb="Pricing"
         title="Simple pricing for"
         accent="PT studios."
-        intro={<ByCountry uk="Every feature on both plans. Solo for one trainer, Studio for your whole team, and no per-seat fees." india="One plan with every feature, unlimited trainers and clients, and no per-seat fees." />}
+        intro="Every feature on both plans. Solo for one trainer, Studio for your whole team, and no per-seat fees."
       />
       <div style={{ marginTop: -110 }}><PricingSection bare /></div>
       <PricingFaq />
