@@ -1,7 +1,7 @@
 // Top-of-page header for standalone pages (Features, Pricing): breadcrumb,
 // H1 and a short intro. Sits under the fixed nav.
 export default function PageIntro({ crumb, title, accent, intro }: {
-  crumb: string; title: string; accent?: string; intro: string
+  crumb: string; title: string; accent?: string; intro: React.ReactNode
 }) {
   return (
     <header style={{ padding: '150px 24px 0', textAlign: 'center', position: 'relative' }}>

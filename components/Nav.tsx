@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import BrandLogo from './BrandLogo'
 import { Snowfall, XmasBanner, SantaHat } from './Christmas'
 import { scrollToSection } from '../lib/scrollTarget'
+import CountryPicker from './CountryPicker'
 
 // Each link is a real page/URL (crawlable, works from any page). On a page that
 // also contains the matching section, clicking scrolls to it instead.
@@ -132,6 +133,7 @@ export default function Nav() {
 
             {/* CTAs */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <CountryPicker />
               <a
                 href="https://app.dnianalytics.com"
                 className="btn-ghost hidden-mobile"

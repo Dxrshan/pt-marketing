@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { xmasSaleOn, xmasThemeOn } from '../lib/season'
+import { useCountry } from '../lib/country'
 
 /* Luxury, subtle Christmas: soft snow, and a slim sale banner. Off after the season. */
 
@@ -68,6 +69,7 @@ export function Snowfall() {
 /** Slim gold-edged banner above the nav while the sale is on. Dismissible. */
 export function XmasBanner() {
   const { sale } = useXmas()
+  const india = useCountry() === 'IN'
   const [hidden, setHidden] = useState(true)
   useEffect(() => { try { setHidden(sessionStorage.getItem('dni-xmas-banner') === 'closed') } catch { setHidden(false) } }, [])
   useEffect(() => {
@@ -81,8 +83,8 @@ export function XmasBanner() {
         <span className="xmas-star" aria-hidden="true">✦</span>
         <span className="xmas-gold">This Christmas</span>
         <span className="xmas-sep" aria-hidden="true">·</span>
-        <span className="xmas-long">Free onboarding, data migration &amp; setup call <span className="xmas-dim">on every plan</span>, from £49/month</span>
-        <span className="xmas-short">Free onboarding, from £49/mo</span>
+        <span className="xmas-long">Free onboarding, data migration &amp; setup call <span className="xmas-dim">on every plan</span>, from {india ? '₹9,999' : '£49'}/month</span>
+        <span className="xmas-short">Free onboarding, from {india ? '₹9,999' : '£49'}/mo</span>
         <span className="xmas-cta">Book a demo →</span>
       </a>
       <button type="button" className="xmas-close" aria-label="Dismiss" onClick={() => { setHidden(true); try { sessionStorage.setItem('dni-xmas-banner', 'closed') } catch {} }}>×</button>
