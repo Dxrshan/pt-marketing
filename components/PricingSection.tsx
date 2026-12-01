@@ -15,8 +15,10 @@ const BILLING = {
 type Term = keyof typeof BILLING
 
 const PLANS = [
-  { id: 'solo',   name: 'Solo',   who: '1 trainer, unlimited clients',   monthly: 49, yearly: 490, featured: false },
-  { id: 'studio', name: 'Studio', who: 'Unlimited trainers and clients', monthly: 99, yearly: 990, featured: true },
+  // `audience` is the big, same-colour line on each card, so a visitor sees which card
+  // is for them before reading anything else.
+  { id: 'solo',   name: 'Solo',   audience: 'For solo PTs',        who: 'Just you, with unlimited clients',                     monthly: 49, yearly: 490, featured: false },
+  { id: 'studio', name: 'Studio', audience: 'For studios & teams', who: 'Your whole team: unlimited trainers, unlimited clients', monthly: 99, yearly: 990, featured: true },
 ] as const
 
 const pounds = (n: number) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
@@ -46,7 +48,7 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
           eyebrow="Founding pricing"
           title="Two plans."
           accent="Every feature included."
-          sub="Solo for one trainer, Studio for the whole team. No setup fees, no per-seat fees, no surprises."
+          sub="Training clients on your own? Pick Solo. Running a studio with a team? Pick Studio. No setup fees, no per-seat fees, no surprises."
         />}
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 28 }}>
@@ -88,10 +90,8 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
               <div className="pricing-featured" style={{ borderRadius: 25, padding: '34px 32px 30px', height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column',
                 background: p.featured ? 'radial-gradient(120% 120% at 0% 0%, #1d2026 0%, #111317 45%, #0b0c0f 100%)' : 'linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))',
                 border: p.featured ? 'none' : '1px solid rgba(255,255,255,0.09)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, height: 28 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--steel-3)' }}>DNI Studios · {p.name}</div>
-                  {p.featured && <span className="badge badge-green">For teams</span>}
-                </div>
+                <div style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--steel-3)' }}>{p.name} plan</div>
+                <div className="plan-audience" style={{ fontSize: 'clamp(26px, 3.2vw, 32px)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginTop: 8 }}>{p.audience}</div>
                 <div style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.78)', marginTop: 8 }}>{p.who}</div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 18, height: 72, overflow: 'hidden' }}>
                   <AnimatePresence mode="popLayout" initial={false}>

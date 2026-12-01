@@ -519,3 +519,7 @@ html[data-xmas-banner] .scroll-hint { display: none !important; }
 html { overflow-x: hidden; overscroll-behavior-x: none; }
 .marquee, .marquee-track { touch-action: pan-y; }
 @supports not (overflow: clip) { main, section { overflow-x: hidden; } }
+
+/* Pricing cards: "For solo PTs" / "For studios & teams" in one shared, bright colour so
+   the two audiences are the first thing a visitor reads on each card. */
+.plan-audience { color: #ffb347; text-shadow: 0 0 28px rgba(255, 179, 71, 0.35); }
