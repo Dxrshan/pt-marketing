@@ -485,19 +485,28 @@ function SetupVisual() {
 }
 
 /* Seats: a crowd of trainers, every one of them free. */
-// Trainer avatars: Unsplash portraits (Unsplash licence: free for commercial use, no
+// Trainer avatars: Unsplash gym/fitness photos (Unsplash licence: free for commercial use, no
 // attribution required), loaded from Unsplash's CDN at avatar size. If one fails to
 // load, that circle falls back to initials.
 const TRAINER_PHOTOS = [
-  '1494790108377-be9c29b29330', '1507003211169-0a1dd7228f2d', '1438761681033-6461ffad8d80', '1500648767791-00dcc994a43e',
-  '1534528741775-53994a69daeb', '1506794778202-cad84cf45f1d', '1544005313-94ddf0286df2', '1539571696357-5a69c17a67c6',
-  '1517841905240-472988babdf9', '1527980965255-d3b416303d12', '1580489944761-15a19d654956', '1472099645785-5658abf4ff4e',
+  '1518611012118-696072aa579a',
+  '1567013127542-490d757e51fc',
+  '1546483875-ad9014c88eba',
+  '1532029837206-abbe2b7620e3',
+  '1594381898411-846e7d193883',
+  '1581009146145-b5ef050c2e1e',
+  '1548690312-e3b507d8c110',
+  '1597452485669-2c7bb5fef90d',
+  '1571019614242-c5c5dee9f50b',
+  '1611672585731-fa10603fb9e0',
+  '1550345332-09e3ac987658',
+  '1594737625785-a6cbdabd333c',
 ]
 function TrainerAvatar({ id, initials, hue, hue2 }: { id: string; initials: string; hue: string; hue2: string }) {
   const [failed, setFailed] = useState(false)
   return failed
     ? <>{initials}</>
-    : <img src={`https://images.unsplash.com/photo-${id}?w=112&h=112&fit=crop&crop=faces&auto=format&q=70`} alt="" loading="lazy" decoding="async"
+    : <img src={`https://images.unsplash.com/photo-${id}?w=112&h=112&fit=crop&crop=faces&facepad=2.2&auto=format&q=70`} alt="" loading="lazy" decoding="async"
         onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', display: 'block' }} />
 }
 
