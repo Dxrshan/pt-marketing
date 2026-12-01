@@ -485,28 +485,14 @@ function SetupVisual() {
 }
 
 /* Seats: a crowd of trainers, every one of them free. */
-// Trainer avatars: Unsplash gym/fitness photos (Unsplash licence: free for commercial use, no
-// attribution required), loaded from Unsplash's CDN at avatar size. If one fails to
-// load, that circle falls back to initials.
-const TRAINER_PHOTOS = [
-  '1518611012118-696072aa579a',
-  '1567013127542-490d757e51fc',
-  '1546483875-ad9014c88eba',
-  '1532029837206-abbe2b7620e3',
-  '1594381898411-846e7d193883',
-  '1581009146145-b5ef050c2e1e',
-  '1548690312-e3b507d8c110',
-  '1597452485669-2c7bb5fef90d',
-  '1571019614242-c5c5dee9f50b',
-  '1611672585731-fa10603fb9e0',
-  '1550345332-09e3ac987658',
-  '1594737625785-a6cbdabd333c',
-]
+// Trainer avatars: headshots cropped from free Unsplash gym photos (Unsplash licence),
+// self-hosted in /public/trainers. If one fails to load, that circle falls back to initials.
+const TRAINER_PHOTOS = Array.from({ length: 12 }, (_, i) => `t${i}`)
 function TrainerAvatar({ id, initials, hue, hue2 }: { id: string; initials: string; hue: string; hue2: string }) {
   const [failed, setFailed] = useState(false)
   return failed
     ? <>{initials}</>
-    : <img src={`https://images.unsplash.com/photo-${id}?w=112&h=112&fit=crop&crop=faces&facepad=2.2&auto=format&q=70`} alt="" loading="lazy" decoding="async"
+    : <img src={`/trainers/${id}.webp`} width={112} height={112} alt="" loading="lazy" decoding="async"
         onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', display: 'block' }} />
 }
 
