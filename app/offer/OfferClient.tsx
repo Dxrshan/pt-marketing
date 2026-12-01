@@ -9,8 +9,8 @@ import SignaturePad, { SIGNATURE_PAD_CSS } from '../../components/SignaturePad'
 // Two plans, two billing options. Yearly = 12 months for the price of 10 (two months free).
 // Source of truth: dni-studio/docs/pricing.md. Keep the website, T&Cs and this page in step.
 const TIERS = {
-  solo:   { label: 'Solo',   monthly: 49, yearly: 490, who: '1 trainer, unlimited clients' },
-  studio: { label: 'Studio', monthly: 99, yearly: 990, who: 'Unlimited trainers & clients' },
+  solo:   { label: 'Solo',   monthly: 49, yearly: 490, who: 'For solo PTs: just you, unlimited clients' },
+  studio: { label: 'Studio', monthly: 99, yearly: 990, who: 'For studios & teams: unlimited trainers & clients' },
 } as const
 
 type Tier = keyof typeof TIERS

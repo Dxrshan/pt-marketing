@@ -1,6 +1,6 @@
 const FAQS: [string, string][] = [
   ['How much does DNI Studios cost?',
-   'Solo (1 trainer, unlimited clients) is £49 a month or £490 a year. Studio (unlimited trainers and clients) is £99 a month or £990 a year. Paying yearly gets you two months free. Both plans include every feature, and prices exclude VAT.'],
+   'Solo is for solo PTs (just you, unlimited clients): £49 a month or £490 a year. Studio is for studios and teams (unlimited trainers and clients): £99 a month or £990 a year. Paying yearly gets you two months free. Both plans include every feature, and prices exclude VAT.'],
   ['Is there a money-back guarantee?',
    'Yes. If DNI Studios isn\'t right for you, cancel within 30 days of your first payment and we\'ll refund your subscription in full, no questions asked.'],
   ['Do you charge per trainer or per client?',
