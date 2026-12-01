@@ -1,10 +1,32 @@
 'use client'
 import BrandLogo from './BrandLogo'
+// Real app icons (brand colours), so people recognise them instantly.
+const IgIcon = () => (
+  <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.25">
+        <stop offset="0" stopColor="#fdf497" /><stop offset="0.08" stopColor="#fdf497" />
+        <stop offset="0.3" stopColor="#fd5949" /><stop offset="0.6" stopColor="#d6249f" /><stop offset="0.9" stopColor="#285AEB" />
+      </radialGradient>
+    </defs>
+    <rect width="48" height="48" rx="11" fill="url(#ig-grad)" />
+    <rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" strokeWidth="3" />
+    <circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" strokeWidth="3" />
+    <circle cx="31.6" cy="16.4" r="1.9" fill="#fff" />
+  </svg>
+)
+const TT_NOTE = 'M27.6 9.5c.5 3.3 2.6 5.6 6 5.9v4.6c-2.2.1-4.1-.6-5.9-1.8v8.8c0 5-3.6 8.4-8.1 8.4a8.1 8.1 0 0 1-8.1-8.2c0-4.9 4.3-8.6 9.5-7.8v4.9c-2.3-.7-4.6.7-4.6 3 0 1.9 1.4 3.3 3.3 3.3 2 0 3.3-1.3 3.3-3.7V9.5h4.6z'
+const TtIcon = () => (
+  <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">
+    <rect width="48" height="48" rx="11" fill="#000" />
+    <path d={TT_NOTE} fill="#25F4EE" transform="translate(-1.2 -1.2)" />
+    <path d={TT_NOTE} fill="#FE2C55" transform="translate(1.2 1.2)" />
+    <path d={TT_NOTE} fill="#fff" />
+  </svg>
+)
 const SOCIALS = [
-  { label: 'Instagram', url: 'https://www.instagram.com/dni_studios/',
-    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg> },
-  { label: 'TikTok', url: 'https://www.tiktok.com/@dni.studios',
-    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.2c-1.5.1-2.8-.4-4-1.2v6.1c0 3.5-2.5 5.8-5.6 5.8A5.6 5.6 0 0 1 5.4 15.4c0-3.4 3-6 6.6-5.4v3.4c-1.6-.5-3.2.5-3.2 2.1 0 1.3 1 2.3 2.3 2.3 1.4 0 2.3-.9 2.3-2.6V3h3.2z" /></svg> },
+  { label: 'Instagram', handle: '@dni_studios', url: 'https://www.instagram.com/dni_studios/', icon: <IgIcon /> },
+  { label: 'TikTok', handle: '@dni.studios', url: 'https://www.tiktok.com/@dni.studios', icon: <TtIcon /> },
 ]
 
 export default function Footer() {
@@ -39,19 +61,12 @@ export default function Footer() {
   return (
     <footer style={{ borderTop: '1px solid rgba(255,255,255,0.06)', padding: '80px 24px 0', background: '#050607', overflow: 'hidden' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr', gap: 48 }}>
+        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1.1fr', gap: 40 }}>
           <div>
             <BrandLogo height={40} />
             <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.45)', lineHeight: 1.7, maxWidth: 300, marginTop: 20 }}>
               Studio software for personal trainers who are serious about their business.
             </p>
-            <div style={{ display: 'flex', gap: 10, marginTop: 22 }}>
-              {SOCIALS.map(s => (
-                <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DNI Studios on ${s.label}`} className="social-btn">
-                  {s.icon}
-                </a>
-              ))}
-            </div>
           </div>
 
           {COLS.map(col => (
@@ -71,6 +86,25 @@ export default function Footer() {
               </ul>
             </nav>
           ))}
+
+          <nav aria-label="Follow us" className="footer-follow">
+            <div className="mono" style={{ fontSize: 11.5, fontWeight: 500, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '.18em', marginBottom: 18 }}>
+              Follow us
+            </div>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {SOCIALS.map(s => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DNI Studios on ${s.label}`} className="social-link">
+                    <span className="social-icon">{s.icon}</span>
+                    <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25, minWidth: 0 }}>
+                      <span className="social-name">{s.label}</span>
+                      <span className="social-handle">{s.handle}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div style={{ marginTop: 56, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.06)', fontSize: 12.5, color: 'rgba(255,255,255,0.3)' }}>
@@ -85,12 +119,21 @@ export default function Footer() {
       </div>
 
       <style>{`
-        .social-btn { width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-          color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); transition: color .2s, background .2s, border-color .2s; }
-        .social-btn:hover { color: #fff; background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); }
+        .social-link { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+        .social-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; display: block;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08); transition: transform .2s ease, box-shadow .2s ease; }
+        .social-link:hover .social-icon { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.16); }
+        .social-name { font-size: 14.5px; color: rgba(255,255,255,0.85); }
+        .social-handle { font-size: 12.5px; color: rgba(255,255,255,0.4); }
+        .social-link:hover .social-name { color: #fff; }
+        /* Tablet: brand across the top, then the four link columns in one row. */
+        @media (max-width: 1024px) {
+          .footer-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 40px 28px !important; }
+          .footer-grid > div:first-child { grid-column: 1 / -1; }
+        }
+        /* Phone: brand, then Product | Company, then Legal | Follow us side by side. */
         @media (max-width: 760px) {
           .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 36px 24px !important; }
-          .footer-grid > div:first-child { grid-column: 1 / -1; }
         }
       `}</style>
     </footer>
