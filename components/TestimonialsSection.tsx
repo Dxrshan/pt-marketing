@@ -1,4 +1,5 @@
 'use client'
+import { useCountry } from '../lib/country'
 // Product facts + promises. (Replaces placeholder testimonials: no reviews are
 // shown until real founding studios have given them.)
 import { SectionHead, Counter, Reveal, SpotlightCard, Icon } from './fx'
@@ -17,6 +18,7 @@ const PROMISES = [
 ]
 
 export default function TestimonialsSection() {
+  const country = useCountry()
   return (
     <section id="why" style={{ padding: '120px 24px', position: 'relative' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto' }}>
@@ -27,7 +29,7 @@ export default function TestimonialsSection() {
             {FACTS.map(f => (
               <div key={f.label} style={{ padding: '34px 26px', borderRight: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
                 <div className="steel-text" style={{ fontSize: 'clamp(40px, 4.4vw, 58px)', fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
-                  <Counter to={f.value} prefix={f.prefix} suffix={f.suffix} />
+                  <Counter to={f.value} prefix={f.prefix === '£' && country === 'IN' ? '₹' : f.prefix} suffix={f.suffix} />
                 </div>
                 <div style={{ fontSize: 14, color: 'var(--text-muted)', marginTop: 10 }}>{f.label}</div>
               </div>

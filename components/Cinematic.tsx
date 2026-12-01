@@ -1,4 +1,5 @@
 'use client'
+import { useCountry } from '../lib/country'
 // Full-screen, scroll-driven scenes for the home page (Apple-style product story).
 import { Garland, Baubles } from './Christmas'
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -496,7 +497,13 @@ function TrainerAvatar({ id, initials, hue, hue2 }: { id: string; initials: stri
         onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', display: 'block' }} />
 }
 
+// '£0' / '₹0' per-seat headline, following the visitor's country.
+function CurrencyZero() {
+  return <Counter to={0} prefix={useCountry() === 'IN' ? '₹' : '£'} />
+}
+
 function SeatsVisual() {
+  const india = useCountry() === 'IN'
   const people = ['SK', 'JT', 'MR', 'PA', 'LB', 'DW', 'AN', 'CH', 'EF', 'RG', 'OM', 'TS']
   const hues = ['#8b5cff', '#2f7bff', '#ff4fa3', '#ff8a3d', '#22c39a', '#c6b0ff']
   return (
@@ -513,8 +520,8 @@ function SeatsVisual() {
       </div>
       <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 1.1, ease: EASE }}
         style={{ marginTop: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: 14, background: 'rgba(139,92,255,0.1)', border: '1px solid rgba(139,92,255,0.25)', fontSize: 14 }}>
-        <span style={{ color: 'var(--text-muted)' }}>12 trainers × <s style={{ textDecorationColor: '#ff4fa3' }}>£15</s></span>
-        <span style={{ fontWeight: 700, color: '#c6b0ff' }}>£0 / month</span>
+        <span style={{ color: 'var(--text-muted)' }}>12 trainers × <s style={{ textDecorationColor: '#ff4fa3' }}>{india ? '₹500' : '£15'}</s></span>
+        <span style={{ fontWeight: 700, color: '#c6b0ff' }}>{india ? '₹0' : '£0'} / month</span>
       </motion.div>
     </div>
   )
@@ -645,7 +652,7 @@ export function BigNumbers() {
             label="to set up your studio" sub="Add your brand, services and clients, then take your first booking before your coffee goes cold.">
             <SetupVisual />
           </StatCard>
-          <StatCard tone="violet" span={5} delay={0.1} num={<Counter to={0} prefix="£" />} label="per-seat fees, ever" sub="Unlimited trainers and unlimited clients. Grow the team without growing the bill.">
+          <StatCard tone="violet" span={5} delay={0.1} num={<CurrencyZero />} label="per-seat fees, ever" sub="Unlimited trainers and unlimited clients. Grow the team without growing the bill.">
             <SeatsVisual />
           </StatCard>
           <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={30} duration={2} />} unit="days" label="money-back guarantee" sub="Every feature from day one. Not for you? Cancel within 30 days for a full refund of your subscription.">
