@@ -527,7 +527,7 @@ function SeatsVisual() {
   )
 }
 
-/* Guarantee: a month of days lighting up, full refund inside it. */
+/* Free trial: a month of days lighting up. */
 function TrialVisual() {
   return (
     <div style={{ width: '100%', maxWidth: 340 }}>
@@ -547,7 +547,7 @@ function TrialVisual() {
         <span style={{ position: 'relative', display: 'inline-flex', color: '#ffb3d6' }}>
           <Icon name="shield" size={20} />
         </span>
-        Full refund. No questions asked.
+        30 days free. Cancel anytime.
       </motion.div>
     </div>
   )
@@ -655,7 +655,7 @@ export function BigNumbers() {
           <StatCard tone="violet" span={5} delay={0.1} num={<CurrencyZero />} label="per-seat fees, ever" sub="Unlimited trainers and unlimited clients. Grow the team without growing the bill.">
             <SeatsVisual />
           </StatCard>
-          <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={30} duration={2} />} unit="days" label="money-back guarantee" sub="Every feature from day one. Not for you? Cancel within 30 days for a full refund of your subscription.">
+          <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={30} duration={2} />} unit="days" label="free trial" sub="Every feature from day one. Not for you? Cancel within 30 days and pay nothing.">
             <TrialVisual />
           </StatCard>
           <StatCard tone="amber" span={7} delay={0.2} num={<Counter to={1} duration={1.2} />} unit="app" label="instead of six" sub="No more spreadsheets, WhatsApp threads, inboxes, notes apps and separate calendars. Bookings, payments, programmes, check-ins and chat, all in one place.">

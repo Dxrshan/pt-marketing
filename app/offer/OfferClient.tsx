@@ -705,7 +705,7 @@ const CLAUSES = [
   ]},
   { num: '3.', title: 'Term, Cancellation & Refunds', paras: [
     'This is a rolling agreement that renews automatically at the end of each billing cycle. You may cancel at any time by giving at least 14 days\' written notice before your next renewal date; cancellation takes effect at the end of the then-current billing period. No refunds are given for unused time in a billing period, including on yearly plans.',
-    'Money-back guarantee: if you cancel within 30 days of your first payment, we will refund the subscription fee from that first payment in full. Onboarding, data migration and the setup call are included free on every plan. Any one-off fees for custom work agreed separately are non-refundable once that work has started.',
+    'Free trial: your subscription starts with a 30-day free trial. If you cancel before the trial ends, you pay nothing. Onboarding, data migration and the setup call are included free on every plan. Any one-off fees for custom work agreed separately are non-refundable once that work has started.',
   ]},
   { num: '4.', title: 'Your Responsibilities', paras: [
     'You are responsible for all activity under your account, for keeping login details secure, for the accuracy and lawfulness of all data you and your staff enter, and for ensuring your trainers and clients use the Service in line with these terms.',
@@ -733,7 +733,7 @@ const CLAUSES = [
   ]},
   { num: '10.', title: 'Referral Credit', paras: [
     'If you choose the Referral Credit in this proposal: for each personal trainer or studio you refer to us who signs up and pays their first subscription fee, you and they each receive £25 off your next invoice. There is no limit on the number of referrals. A referral counts only if the new customer names you when they sign up and was not already a customer or in talks with us.',
-    'Credits are applied to the next invoice after the referred customer\'s first payment clears. If their first payment is refunded, including under the money-back guarantee, the credit is withdrawn. Credits cannot exceed the invoice they are applied to (any balance carries forward), have no cash value, and lapse if your subscription ends. We may change or end the referral scheme by giving 30 days\' notice; credits already earned are unaffected.',
+    'Credits are applied to the next invoice after the referred customer\'s first payment clears. If their first payment is refunded, the credit is withdrawn. Credits cannot exceed the invoice they are applied to (any balance carries forward), have no cash value, and lapse if your subscription ends. We may change or end the referral scheme by giving 30 days\' notice; credits already earned are unaffected.',
   ]},
   { num: '11.', title: 'Service Availability & Changes', paras: [
     'We aim to keep the Service available but do not guarantee uninterrupted or error-free operation. Planned maintenance will be communicated in advance where reasonably possible. We are not responsible for outages or failures of third-party services, networks or devices outside our control.',
