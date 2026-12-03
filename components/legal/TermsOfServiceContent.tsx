@@ -36,7 +36,7 @@ export default function TermsOfServiceContent() {
         <li>There are <strong>no setup fees</strong>. Onboarding, data migration and a setup call are included free.</li>
         <li>Fees are stated <strong>exclusive of VAT</strong>, which is added where applicable.</li>
         <li>Subscriptions <strong>renew automatically</strong> at the end of each term unless cancelled before the renewal date.</li>
-        <li><strong>30-day free trial.</strong> New subscriptions start with a free trial of 30 days. If you cancel before the trial ends, you pay nothing. No reason is needed; email us to cancel.</li>
+        <li><strong>14-day free trial.</strong> New subscriptions start with a free trial of 14 days. If you cancel before the trial ends, you pay nothing. No reason is needed; email us to cancel.</li>
         <li>After the trial you may cancel at any time, effective at the end of your current paid term. <strong>Part-used periods are not refunded</strong> except where the law requires it.</li>
         <li>We may change our prices on <strong>30 days&apos; written notice</strong>. A price change takes effect at your next renewal, and you may cancel before then if you do not accept it.</li>
         <li>If a payment fails we may suspend access until it is resolved. Data is retained during suspension in accordance with section 12.</li>

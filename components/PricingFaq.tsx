@@ -6,11 +6,11 @@ const FAQS: [string, string][] = [
   ['Can I pay quarterly or every six months?',
    'No. Billing is monthly or yearly only. Yearly is the best value: 12 months for the price of 10.'],
   ['Is there a free trial?',
-   'Yes. Every plan starts with a 30-day free trial with every feature included. If DNI Studios isn\'t right for you, cancel before the trial ends and you pay nothing.'],
+   'Yes. Every plan starts with a 14-day free trial with every feature included. If DNI Studios isn\'t right for you, cancel before the trial ends and you pay nothing.'],
   ['Are there setup fees?',
    'No. Onboarding, data migration and a 1:1 setup call are included free on both plans.'],
   ['Can I cancel?',
-   'Yes. It is a rolling agreement with no fixed term beyond the billing cycle you choose, and you can cancel with 14 days’ notice. You also start with a 30-day free trial.'],
+   'Yes. It is a rolling agreement with no fixed term beyond the billing cycle you choose, and you can cancel with 14 days’ notice. You also start with a 14-day free trial.'],
   ['Will my price go up?',
    'We will always give you at least 30 days’ notice before any price change. It only applies from your next billing cycle, and you can cancel before it takes effect.'],
 ]

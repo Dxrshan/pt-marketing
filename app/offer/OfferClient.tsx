@@ -705,7 +705,7 @@ const CLAUSES = [
   ]},
   { num: '3.', title: 'Term, Cancellation & Refunds', paras: [
     'This is a rolling agreement that renews automatically at the end of each billing cycle. You may cancel at any time by giving at least 14 days\' written notice before your next renewal date; cancellation takes effect at the end of the then-current billing period. No refunds are given for unused time in a billing period, including on yearly plans.',
-    'Free trial: your subscription starts with a 30-day free trial. If you cancel before the trial ends, you pay nothing. Onboarding, data migration and the setup call are included free on every plan. Any one-off fees for custom work agreed separately are non-refundable once that work has started.',
+    'Free trial: your subscription starts with a 14-day free trial. If you cancel before the trial ends, you pay nothing. Onboarding, data migration and the setup call are included free on every plan. Any one-off fees for custom work agreed separately are non-refundable once that work has started.',
   ]},
   { num: '4.', title: 'Your Responsibilities', paras: [
     'You are responsible for all activity under your account, for keeping login details secure, for the accuracy and lawfulness of all data you and your staff enter, and for ensuring your trainers and clients use the Service in line with these terms.',

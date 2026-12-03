@@ -92,7 +92,7 @@ export default function EmailCaptureSection() {
                 {loading ? 'Booking…' : <>Book my demo <Icon name="arrow" size={17} /></>}
               </button>
               <p style={{ fontSize: 13, color: 'var(--text-subtle)', marginTop: 14, textAlign: 'center' }}>
-                30-day free trial · No lock-in
+                14-day free trial · No lock-in
               </p>
             </motion.form>
           ) : (

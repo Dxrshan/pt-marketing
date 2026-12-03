@@ -396,7 +396,7 @@ export default function Hero() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.3 }}
           style={{ display: 'flex', gap: 22, justifyContent: 'center', flexWrap: 'wrap', marginTop: 22, fontSize: 13.5, color: 'var(--text-subtle)' }}
         >
-          {['30-day free trial', 'No lock-in', 'Unlimited clients', 'UK-built'].map(t => (
+          {['14-day free trial', 'No lock-in', 'Unlimited clients', 'UK-built'].map(t => (
             <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><Icon name="check" size={14} style={{ color: 'var(--steel-2)' }} />{t}</span>
           ))}
         </motion.div>

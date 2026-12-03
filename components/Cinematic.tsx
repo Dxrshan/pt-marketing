@@ -527,17 +527,17 @@ function SeatsVisual() {
   )
 }
 
-/* Free trial: a month of days lighting up. */
+/* Free trial: two weeks of days lighting up. */
 function TrialVisual() {
   return (
     <div style={{ width: '100%', maxWidth: 340 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 6 }}>
-        {Array.from({ length: 30 }, (_, i) => (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+        {Array.from({ length: 14 }, (_, i) => (
           <motion.span key={i} initial={{ opacity: 0.15, scale: 0.7 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.2 + i * 0.045 }}
-            style={{ aspectRatio: '1', borderRadius: 6, fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', color: i === 29 ? '#fff' : 'rgba(255,255,255,.55)',
-              background: i === 29 ? 'linear-gradient(180deg,#ffb3d6,#ff4fa3)' : `rgba(255,79,163,${0.12 + (i / 29) * 0.35})`,
-              boxShadow: i === 29 ? '0 0 18px rgba(255,79,163,.8)' : undefined }}>
+            style={{ aspectRatio: '1', borderRadius: 6, fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', color: i === 13 ? '#fff' : 'rgba(255,255,255,.55)',
+              background: i === 13 ? 'linear-gradient(180deg,#ffb3d6,#ff4fa3)' : `rgba(255,79,163,${0.12 + (i / 13) * 0.35})`,
+              boxShadow: i === 13 ? '0 0 18px rgba(255,79,163,.8)' : undefined }}>
             {i + 1}
           </motion.span>
         ))}
@@ -547,7 +547,7 @@ function TrialVisual() {
         <span style={{ position: 'relative', display: 'inline-flex', color: '#ffb3d6' }}>
           <Icon name="shield" size={20} />
         </span>
-        30 days free. Cancel anytime.
+        14 days free. Cancel anytime.
       </motion.div>
     </div>
   )
@@ -655,7 +655,7 @@ export function BigNumbers() {
           <StatCard tone="violet" span={5} delay={0.1} num={<CurrencyZero />} label="per-seat fees, ever" sub="Unlimited trainers and unlimited clients. Grow the team without growing the bill.">
             <SeatsVisual />
           </StatCard>
-          <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={30} duration={2} />} unit="days" label="free trial" sub="Every feature from day one. Not for you? Cancel within 30 days and pay nothing.">
+          <StatCard tone="pink" span={5} delay={0.1} num={<Counter to={14} duration={2} />} unit="days" label="free trial" sub="Every feature from day one. Not for you? Cancel within 14 days and pay nothing.">
             <TrialVisual />
           </StatCard>
           <StatCard tone="amber" span={7} delay={0.2} num={<Counter to={1} duration={1.2} />} unit="app" label="instead of six" sub="No more spreadsheets, WhatsApp threads, inboxes, notes apps and separate calendars. Bookings, payments, programmes, check-ins and chat, all in one place.">

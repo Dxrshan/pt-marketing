@@ -125,7 +125,7 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
             )
           })}
         </div>
-        <p style={{ fontSize: 13, color: 'var(--text-subtle)', textAlign: 'center', marginTop: 16 }}>Free onboarding, data migration &amp; setup call · 30-day free trial · No lock-in{india ? ' · No GST added · No extra SMS or WhatsApp charges' : ' · Prices exclude VAT'}</p>
+        <p style={{ fontSize: 13, color: 'var(--text-subtle)', textAlign: 'center', marginTop: 16 }}>Free onboarding, data migration &amp; setup call · 14-day free trial · No lock-in{india ? ' · No GST added · No extra SMS or WhatsApp charges' : ' · Prices exclude VAT'}</p>
 
         {/* Everything included, on both plans */}
         <Reveal delay={0.2} style={{ marginTop: 22 }}>
@@ -149,7 +149,7 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
 
         <div className="guarantee-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 18 }}>
           {[
-            ['shield', '30-day free trial', 'Use every feature free for 30 days. Not the right fit? Cancel and pay nothing.'],
+            ['shield', '14-day free trial', 'Use every feature free for 14 days. Not the right fit? Cancel and pay nothing.'],
             ['users', 'Free onboarding & setup', 'We migrate your data and set your studio up on a 1:1 call. No setup fees on any plan.'],
           ].map(([icon, t, d], i) => (
             <Reveal key={t} delay={0.1 + i * 0.08}>
