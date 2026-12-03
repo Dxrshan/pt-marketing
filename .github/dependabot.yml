@@ -1,0 +1,7 @@
+# Weekly checks for known security holes in the website's third-party packages.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5

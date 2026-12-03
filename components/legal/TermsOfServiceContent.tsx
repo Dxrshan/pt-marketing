@@ -73,6 +73,7 @@ export default function TermsOfServiceContent() {
       <h2>8. Our intellectual property</h2>
       <p>The Service, its software, design, branding and content are owned by us or our licensors and are protected by intellectual property law. We grant you a non-exclusive, non-transferable, revocable licence to use the Service during your subscription for your own business purposes. No other rights are granted.</p>
       <p>If you send us feedback or suggestions, we may use them freely and without obligation to you.</p>
+      <p><strong>Copyright complaints.</strong> If you believe content on the Service or our website infringes your copyright, email <a href="mailto:darshan.mashru@dnianalytics.com">darshan.mashru@dnianalytics.com</a> with: the work you say is infringed, where the content is (a link or screenshot), your contact details, and a statement that you believe in good faith the use isn&apos;t authorised and that your notice is accurate. We will review it promptly, remove or disable access to infringing content, and tell the person who uploaded it, who may respond. We suspend accounts that repeatedly infringe.</p>
 
       <h2>9. No medical or professional advice</h2>
       <div className="legal-callout">
