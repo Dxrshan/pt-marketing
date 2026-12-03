@@ -48,9 +48,9 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
       <div style={{ maxWidth: 920, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         {!bare && <SectionHead
           eyebrow="Founding pricing"
-          title="Two plans."
-          accent="Every feature included."
-          sub="Training clients on your own? Pick Solo. Running a studio with a team? Pick Studio. No setup fees, no per-seat fees, no surprises."
+          title="Try free for 14 days."
+          accent="Then two simple plans."
+          sub="Every feature included. Training clients on your own? Pick Solo. Running a studio with a team? Pick Studio. No setup fees, no per-seat fees, no surprises."
         />}
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 28 }}>
