@@ -8,21 +8,32 @@ const EASE = [0.22, 1, 0.36, 1] as const
 export default function EmailCaptureSection() {
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [website, setWebsite] = useState('') // honeypot — hidden from people
+  const [error, setError] = useState('')
   const [type, setType] = useState<'solo' | 'studio'>('solo')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email || loading) return
+    if (!email || !phone || loading) return
     setLoading(true)
+    setError('')
     try {
-      await fetch('/api/waitlist', {
+      const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name, type, source: 'website' }),
+        body: JSON.stringify({ email, name, phone, type, source: 'website', website }),
       })
-      setSubmitted(true)
+      // A 400 means something they typed needs fixing (e.g. the phone number) —
+      // say so instead of showing "Demo requested".
+      if (res.status === 400) {
+        const data = await res.json().catch(() => ({}))
+        setError(data.error || 'Please check your details and try again.')
+      } else {
+        setSubmitted(true)
+      }
     } catch {
       setSubmitted(true)
     }
@@ -85,7 +96,16 @@ export default function EmailCaptureSection() {
                 <input type="email" name="email" autoComplete="email" placeholder="you@yourstudio.com" aria-label="Email" required
                   value={email} onChange={e => setEmail(e.target.value)} className="input-dark"
                   style={{ padding: '15px 18px', borderRadius: 13, fontSize: 15.5, width: '100%' }} />
+                <input type="tel" name="tel" autoComplete="tel" inputMode="tel" placeholder="Phone number" aria-label="Phone number" required
+                  pattern="[+0-9 ().\-]{7,25}" title="Please enter a valid phone number"
+                  value={phone} onChange={e => { setPhone(e.target.value); setError('') }} className="input-dark"
+                  style={{ padding: '15px 18px', borderRadius: 13, fontSize: 15.5, width: '100%' }} />
+                {/* Honeypot: off-screen and skipped by keyboard/screen readers; only bots fill it */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  value={website} onChange={e => setWebsite(e.target.value)}
+                  style={{ position: 'absolute', left: -10000, width: 1, height: 1, opacity: 0 }} />
               </div>
+              {error && <p role="alert" style={{ fontSize: 13.5, color: '#fca5a5', margin: '-4px 0 12px' }}>{error}</p>}
 
               <button type="submit" disabled={loading} className="btn-spectrum"
                 style={{ width: '100%', padding: 17, borderRadius: 14, fontSize: 16, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, opacity: loading ? 0.75 : 1 }}>
@@ -104,7 +124,7 @@ export default function EmailCaptureSection() {
               </motion.span>
               <h3 className="steel-text" style={{ fontSize: 30, fontWeight: 800, marginBottom: 12 }}>Demo requested.</h3>
               <p style={{ fontSize: 16, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                Thanks! We&apos;ll be in touch within 24 hours to find a time that suits you.
+                Thanks! We&apos;ll give you a call within 24 hours to find a time that suits you.
               </p>
               <p style={{ fontSize: 14, color: 'var(--text-subtle)', marginTop: 16 }}>
                 The app is live now: <a href="https://app.dnianalytics.com" style={{ color: 'var(--steel-1)' }}>open DNI Studios</a>
