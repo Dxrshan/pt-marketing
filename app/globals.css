@@ -523,3 +523,15 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 /* Pricing cards: "For solo PTs" / "For studios & teams" in one shared, bright colour so
    the two audiences are the first thing a visitor reads on each card. */
 .plan-audience { color: #ffb347; text-shadow: 0 0 28px rgba(255, 179, 71, 0.35); }
+
+/* Homepage "Built with" logo strip (components/BuiltWith.tsx) */
+.built-with { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.built-with-label { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--steel-4); }
+.built-with-mask { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.built-with-track { display: flex; width: max-content; animation: built-with-scroll 40s linear infinite; }
+.built-with-mask:hover .built-with-track { animation-play-state: paused; }
+.built-with-item { display: inline-flex; align-items: center; gap: 10px; padding: 0 30px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; color: rgba(255,255,255,.42); transition: color .2s; }
+.built-with-item:hover { color: #fff; }
+@keyframes built-with-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .built-with { bottom: 16px; gap: 10px; } .built-with-item { font-size: 15px; padding: 0 20px; } .built-with-item svg { width: 18px; height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .built-with-track { animation-duration: 120s; } }
