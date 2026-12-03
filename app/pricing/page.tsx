@@ -9,7 +9,7 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Personal Trainer Software Pricing & Plans',
-  description: 'Simple pricing for PT studios: Solo £49/month for solo PTs, or Studio £99/month for studios and teams (unlimited trainers). Two months free when you pay yearly, free onboarding and setup, 30-day money-back guarantee.',
+  description: 'Simple pricing for PT studios: Solo £49/month for solo PTs, or Studio £99/month for studios and teams (unlimited trainers). Two months free when you pay yearly, free onboarding and setup, 14-day free trial.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     title: 'DNI Studios Pricing: Solo £49/month, Studio £99/month', url: '/pricing', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
