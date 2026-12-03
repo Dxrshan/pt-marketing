@@ -24,9 +24,9 @@ export default function PricingPage() {
       <Nav />
       <PageIntro
         crumb="Pricing"
-        title="Simple pricing for"
-        accent="PT studios."
-        intro="Every feature on both plans. Solo for one trainer, Studio for your whole team, and no per-seat fees."
+        title="Try it free"
+        accent="for 14 days."
+        intro="Every feature, free for 14 days. Then pick Solo for one trainer or Studio for your whole team. No per-seat fees, and cancel anytime."
       />
       <div style={{ marginTop: -110 }}><PricingSection bare /></div>
       <PricingFaq />
