@@ -8,7 +8,6 @@ import BrandLogo from './BrandLogo'
 import { DashboardMockup, LiveToasts, LiveSessionCard, PhoneInCrater } from './Hero'
 import { LoggerDemo, ChatDemo, RevenueDemo, PipelineDemo, PhoneDemo } from './FeaturesSection'
 import { Icon, Counter, CursorLight } from './fx'
-import BuiltWith from './BuiltWith'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -208,8 +207,12 @@ export function CineHero() {
           </div>
         </motion.div>
 
-        <BuiltWith />
-
+        <motion.div className="scroll-hint" style={{ opacity: textOpacity, position: 'absolute', bottom: 18, left: '50%', x: '-50%', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, fontSize: 11, letterSpacing: '.3em', textTransform: 'uppercase', color: 'var(--steel-4)' }}>
+          Scroll
+          <span style={{ width: 1, height: 44, background: 'rgba(255,255,255,0.1)', position: 'relative', overflow: 'hidden' }}>
+            <span className="scroll-cue" style={{ position: 'absolute', left: 0, top: 0, width: 1, height: 18, background: 'linear-gradient(transparent, #fff)' }} />
+          </span>
+        </motion.div>
       </div>
     </section>
   )
