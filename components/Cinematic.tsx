@@ -203,7 +203,7 @@ export function CineHero() {
           </h1>
           <div className="hero-in hero-in-cta" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 40 }}>
             <a href="#waitlist" className="btn-spectrum magnetic" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 30px', borderRadius: 999, fontSize: 16, textDecoration: 'none' }}>
-              Book a demo <Icon name="arrow" size={17} />
+              Start free trial <Icon name="arrow" size={17} />
             </a>
           </div>
         </motion.div>
@@ -335,7 +335,7 @@ const PANELS: { n: string; kicker: string; title: string; sub: string; demo: Rea
   { n: '02', kicker: 'AI assistant', title: 'Ask.\nIt’s done.', sub: 'Book sessions and chase payments in plain English.', demo: <ChatDemo />, c1: '#8b5cff', c2: '#ff4fa3' },
   { n: '03', kicker: 'Payments', title: 'Every pound.\nAccounted for.', sub: 'Overdue accounts flagged. Receipts sent. No awkward chasing.', demo: <RevenueDemo />, c1: '#2fe39a', c2: '#22d3ee' },
   { n: '04', kicker: 'Lead pipeline', title: 'No lead\nleft behind.', sub: 'From first enquiry to paying client, all in one view.', demo: <PipelineDemo />, c1: '#2f7bff', c2: '#22d3ee' },
-  { n: '05', kicker: 'Client app', title: 'Your studio.\nIn their pocket.', sub: 'Workouts, nutrition, wellness and streaks for every client.', demo: <PhoneDemo />, c1: '#c26bff', c2: '#ff5fae' },
+  { n: '05', kicker: 'Client app', title: 'Your studio.\nIn their pocket.', sub: 'Workouts, food, habits, progress and chat with their coach — one app for every client.', demo: <PhoneDemo />, c1: '#c26bff', c2: '#ff5fae' },
 ]
 
 function Panel({ panel, wide }: { panel: typeof PANELS[number]; wide: boolean }) {

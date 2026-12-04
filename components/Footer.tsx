@@ -47,7 +47,7 @@ export default function Footer() {
       { label: 'Log in', href: 'https://app.dnianalytics.com', external: true },
     ] },
     { title: 'Company', links: [
-      { label: 'Book a demo', href: '/#waitlist', onClick: toSignup },
+      { label: 'Start free trial', href: '/#waitlist', onClick: toSignup },
       { label: 'Contact us', href: 'mailto:darshan.mashru@dnianalytics.com' },
     ] },
     { title: 'Legal', links: [

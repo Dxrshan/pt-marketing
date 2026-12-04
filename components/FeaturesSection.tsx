@@ -176,21 +176,52 @@ export function PipelineDemo() {
 }
 
 /* Client app: a phone with the client's day. */
+// Chapter start times (seconds) in /client-app-tour.mp4 — a real screen recording of
+// the client app (demo data), regenerated whenever the app changes.
+const TOUR = [
+  ['Home', 0], ['Workouts', 0], ['Food Log', 0], ['Daily', 0], ['Progress', 0], ['Chat', 0], ['Settings', 0],
+] as [string, number][]
+
 export function PhoneDemo() {
+  const vid = useRef<HTMLVideoElement>(null)
+  const wrap = useRef<HTMLDivElement>(null)
+  const inView = useInView(wrap, { margin: '200px 0px' })
+  const [loaded, setLoaded] = useState(false)
+  const [chapter, setChapter] = useState(0)
+  useEffect(() => {
+    const v = vid.current; if (!v) return
+    if (inView) { if (!loaded) setLoaded(true); v.play().catch(() => {}) } else v.pause()
+  }, [inView, loaded])
+  const onTime = () => {
+    const t = vid.current?.currentTime ?? 0
+    let i = 0; TOUR.forEach(([, s], k) => { if (t >= s) i = k }); if (i !== chapter) setChapter(i)
+  }
+  const jump = (i: number) => { const v = vid.current; if (!v) return; v.currentTime = TOUR[i][1] + 0.05; v.play().catch(() => {}); setChapter(i) }
+
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 22 }}>
+    <div ref={wrap} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginTop: 6 }}>
       <motion.div
         initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }}
-        style={{ width: 240, padding: 3, borderRadius: 44, background: 'linear-gradient(135deg,#d6d9de 0%,#8b9098 18%,#f1f2f4 34%,#5b6068 58%,#b3b7be 82%,#70757c 100%)', boxShadow: '0 40px 80px -24px rgba(0,0,0,.95)' }}
+        className="tour-phone"
       >
-        <div style={{ borderRadius: 41, padding: 7, background: '#050506' }}>
-          <div style={{ position: 'relative', borderRadius: 34, overflow: 'hidden', aspectRatio: '390 / 844', background: '#eef1f6' }}>
-            {/* Real screenshot of the live client app (demo data). */}
-            <img src="/client-app.webp" alt="The DNI Studios client app: weekly streak, trainer, meal plan and next workout" width={390} height={844} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
-            <div aria-hidden="true" style={{ position: 'absolute', top: 7, left: '50%', transform: 'translateX(-50%)', width: 70, height: 20, borderRadius: 12, background: '#000' }} />
+        <div className="tour-phone-btn tour-phone-btn--a" /><div className="tour-phone-btn tour-phone-btn--b" /><div className="tour-phone-btn tour-phone-btn--c" />
+        <div className="tour-phone-bezel">
+          <div className="tour-phone-screen">
+            <video
+              ref={vid} src={loaded ? '/client-app-tour.mp4' : undefined} poster="/client-app-tour.webp"
+              muted loop playsInline preload="none" onTimeUpdate={onTime}
+              aria-label="Walkthrough of the DNI Studios client app: home, workout logging, food log, journal and habits, progress, chat and settings"
+            />
+            <div aria-hidden="true" className="tour-phone-island" />
+            <div aria-hidden="true" className="tour-phone-glare" />
           </div>
         </div>
       </motion.div>
+      <div className="tour-chips" role="tablist" aria-label="Jump to a screen">
+        {TOUR.map(([label], i) => (
+          <button key={label} type="button" role="tab" aria-selected={i === chapter} className={i === chapter ? 'on' : ''} onClick={() => jump(i)}>{label}</button>
+        ))}
+      </div>
     </div>
   )
 }

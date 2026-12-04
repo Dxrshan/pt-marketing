@@ -85,7 +85,7 @@ export function XmasBanner() {
         <span className="xmas-sep" aria-hidden="true">·</span>
         <span className="xmas-long">Free onboarding, data migration &amp; setup call <span className="xmas-dim">on every plan</span>, from {india ? '₹1,499' : '£49'}/month</span>
         <span className="xmas-short">Free onboarding, from {india ? '₹1,499' : '£49'}/mo</span>
-        <span className="xmas-cta">Book a demo →</span>
+        <span className="xmas-cta">Start free trial →</span>
       </a>
       <button type="button" className="xmas-close" aria-label="Dismiss" onClick={() => { setHidden(true); try { sessionStorage.setItem('dni-xmas-banner', 'closed') } catch {} }}>×</button>
     </div>

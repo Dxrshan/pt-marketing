@@ -114,7 +114,7 @@ export default function PricingSection({ bare = false }: { bare?: boolean }) {
                 </div>
                 <div style={{ flex: 1 }} />
                 <a href="/#waitlist" className={p.featured ? 'btn-spectrum' : 'btn-ghost'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 16, borderRadius: 14, fontSize: 15.5, textDecoration: 'none', marginTop: 26 }}>
-                  Book a demo <Icon name="arrow" size={17} />
+                  Start free trial <Icon name="arrow" size={17} />
                 </a>
               </div>
             )

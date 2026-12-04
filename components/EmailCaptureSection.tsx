@@ -27,7 +27,7 @@ export default function EmailCaptureSection() {
         body: JSON.stringify({ email, name, phone, type, source: 'website', website }),
       })
       // A 400 means something they typed needs fixing (e.g. the phone number) —
-      // say so instead of showing "Demo requested".
+      // say so instead of showing the success message.
       if (res.status === 400) {
         const data = await res.json().catch(() => ({}))
         setError(data.error || 'Please check your details and try again.')
@@ -57,7 +57,7 @@ export default function EmailCaptureSection() {
             <span className="steel-text">See it with</span><br /><span className="spectrum-text">your own clients.</span>
           </h2>
           <p style={{ fontSize: 18, color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: 40 }}>
-            Book a free demo. We'll walk you through DNI Studios set up for your studio.
+            Start your 14-day free trial. We'll call you and set DNI Studios up for your studio.
           </p>
         </motion.div>
 
@@ -109,7 +109,7 @@ export default function EmailCaptureSection() {
 
               <button type="submit" disabled={loading} className="btn-spectrum"
                 style={{ width: '100%', padding: 17, borderRadius: 14, fontSize: 16, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, opacity: loading ? 0.75 : 1 }}>
-                {loading ? 'Booking…' : <>Book my demo <Icon name="arrow" size={17} /></>}
+                {loading ? 'Sending…' : <>Start my free trial <Icon name="arrow" size={17} /></>}
               </button>
               <p style={{ fontSize: 13, color: 'var(--text-subtle)', marginTop: 14, textAlign: 'center' }}>
                 14-day free trial · No lock-in
@@ -122,9 +122,9 @@ export default function EmailCaptureSection() {
                 style={{ width: 64, height: 64, borderRadius: 20, margin: '0 auto 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0b0c0f', background: 'linear-gradient(180deg,#fff,#b9bec6)', boxShadow: '0 12px 40px -10px rgba(220,226,235,.5)' }}>
                 <Icon name="check" size={30} stroke={2.4} />
               </motion.span>
-              <h3 className="steel-text" style={{ fontSize: 30, fontWeight: 800, marginBottom: 12 }}>Demo requested.</h3>
+              <h3 className="steel-text" style={{ fontSize: 30, fontWeight: 800, marginBottom: 12 }}>You&apos;re in.</h3>
               <p style={{ fontSize: 16, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                Thanks! We&apos;ll give you a call within 24 hours to find a time that suits you.
+                Thanks! We&apos;ll call you within 24 hours to get your free trial set up.
               </p>
               <p style={{ fontSize: 14, color: 'var(--text-subtle)', marginTop: 16 }}>
                 The app is live now: <a href="https://app.dnianalytics.com" style={{ color: 'var(--steel-1)' }}>open DNI Studios</a>

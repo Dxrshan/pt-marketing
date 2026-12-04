@@ -523,3 +523,24 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 /* Pricing cards: "For solo PTs" / "For studios & teams" in one shared, bright colour so
    the two audiences are the first thing a visitor reads on each card. */
 .plan-audience { color: #ffb347; text-shadow: 0 0 28px rgba(255, 179, 71, 0.35); }
+
+/* Client-app tour: titanium phone playing a real screen recording (components/FeaturesSection.tsx) */
+.tour-phone { position: relative; width: 268px; padding: 3px; border-radius: 52px;
+  background: linear-gradient(145deg, #e9ebee 0%, #8d9299 16%, #f6f7f8 30%, #5d626a 55%, #c3c7cd 78%, #6f747b 100%);
+  box-shadow: 0 50px 100px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.06), 0 0 80px -20px rgba(194,107,255,.35); }
+.tour-phone-btn { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(180deg, #9aa0a7, #5d626a); }
+.tour-phone-btn--a { left: -3px; top: 112px; height: 26px; }
+.tour-phone-btn--b { left: -3px; top: 152px; height: 46px; }
+.tour-phone-btn--c { right: -3px; top: 160px; height: 70px; }
+.tour-phone-bezel { border-radius: 49px; padding: 8px; background: #040405; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.tour-phone-screen { position: relative; border-radius: 41px; overflow: hidden; aspect-ratio: 390 / 844; background: #0b0d12; isolation: isolate; }
+.tour-phone-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-phone-island { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 78px; height: 22px; border-radius: 14px; background: #000; z-index: 2; }
+.tour-phone-glare { position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%); }
+.tour-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; }
+.tour-chips button { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03);
+  color: rgba(255,255,255,.55); font: 600 12.5px/1 inherit; font-family: inherit; cursor: pointer; transition: all .25s; }
+.tour-chips button:hover { color: #fff; border-color: rgba(255,255,255,.25); }
+.tour-chips button.on { color: #fff; border-color: transparent; background: linear-gradient(90deg, #c26bff, #ff5fae); box-shadow: 0 6px 20px -6px rgba(255,95,174,.6); }
+@media (max-width: 640px) { .tour-phone { width: 250px; } }

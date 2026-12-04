@@ -154,7 +154,7 @@ export default function Nav() {
                   position: 'relative', zIndex: 1,
                 }}
               >
-                Book a demo
+                Start free trial
               </button>
 
               {/* Mobile hamburger */}
