@@ -179,7 +179,7 @@ export function PipelineDemo() {
 // Chapter start times (seconds) in /client-app-tour.mp4 — a real screen recording of
 // the client app (demo data), regenerated whenever the app changes.
 const TOUR = [
-  ['Home', 0], ['Workouts', 0], ['Food Log', 0], ['Daily', 0], ['Progress', 0], ['Chat', 0], ['Settings', 0],
+  ['Home', 0], ['Workouts', 7.3], ['Food Log', 17.4], ['Daily', 27.4], ['Progress', 38.7], ['Chat', 53.6], ['Settings', 59.7],
 ] as [string, number][]
 
 export function PhoneDemo() {
@@ -207,6 +207,7 @@ export function PhoneDemo() {
         <div className="tour-phone-btn tour-phone-btn--a" /><div className="tour-phone-btn tour-phone-btn--b" /><div className="tour-phone-btn tour-phone-btn--c" />
         <div className="tour-phone-bezel">
           <div className="tour-phone-screen">
+            <div aria-hidden="true" className="tour-phone-status"><span>9:41</span><span className="tour-phone-status-icons"><i /><i /><i /><b /></span></div>
             <video
               ref={vid} src={loaded ? '/client-app-tour.mp4' : undefined} poster="/client-app-tour.webp"
               muted loop playsInline preload="none" onTimeUpdate={onTime}

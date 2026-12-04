@@ -533,9 +533,14 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 .tour-phone-btn--b { left: -3px; top: 152px; height: 46px; }
 .tour-phone-btn--c { right: -3px; top: 160px; height: 70px; }
 .tour-phone-bezel { border-radius: 49px; padding: 8px; background: #040405; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
-.tour-phone-screen { position: relative; border-radius: 41px; overflow: hidden; aspect-ratio: 390 / 844; background: #0b0d12; isolation: isolate; }
-.tour-phone-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tour-phone-island { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 78px; height: 22px; border-radius: 14px; background: #000; z-index: 2; }
+.tour-phone-screen { position: relative; border-radius: 41px; overflow: hidden; aspect-ratio: 390 / 890; background: #0b0d12; isolation: isolate; display: flex; flex-direction: column; }
+.tour-phone-screen video { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; }
+.tour-phone-status { height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 22px 0 26px; color: #fff; font: 600 12px/1 -apple-system, 'Inter', sans-serif; background: #0b0d12; }
+.tour-phone-status-icons { display: inline-flex; align-items: flex-end; gap: 2px; }
+.tour-phone-status-icons i { display: block; width: 3px; border-radius: 1px; background: #fff; }
+.tour-phone-status-icons i:nth-child(1) { height: 5px; } .tour-phone-status-icons i:nth-child(2) { height: 7px; } .tour-phone-status-icons i:nth-child(3) { height: 9px; }
+.tour-phone-status-icons b { display: block; width: 18px; height: 9px; margin-left: 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,.8); background: linear-gradient(90deg, #fff 75%, transparent 75%); background-clip: content-box; padding: 1px; }
+.tour-phone-island { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 78px; height: 22px; border-radius: 14px; background: #000; z-index: 2; }
 .tour-phone-glare { position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
   background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%); }
 .tour-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; }
