@@ -150,12 +150,13 @@ export function CineHero() {
   const reduce = useReducedMotion()
   const narrow = useNarrow()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const markScale = useTransform(scrollYProgress, [0, 0.6], reduce ? [1, 1] : narrow ? [1, 1.35] : [1, 2.8])
+  const markScale = useTransform(scrollYProgress, [0, 0.6], reduce ? [1, 1] : narrow ? [1, 1] : [1, 2.8])
   // On phones the hero stays visible while it scrolls away, instead of fading to black early.
-  const markOpacity = useTransform(scrollYProgress, narrow ? [0, 0.95] : [0, 0.6], [1, 0])
-  const textOpacity = useTransform(scrollYProgress, narrow ? [0, 0.5] : [0, 0.28], [1, 0])
-  const textY = useTransform(scrollYProgress, [0, 0.3], narrow ? [0, -40] : [0, -120])
-  const textScale = useTransform(scrollYProgress, [0, 0.3], reduce ? [1, 1] : [1, 1.12])
+  // Phones: no fade at all — the hero simply scrolls away, so there's never a blank screen.
+  const markOpacity = useTransform(scrollYProgress, [0, 0.6], narrow ? [1, 1] : [1, 0])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.28], narrow ? [1, 1] : [1, 0])
+  const textY = useTransform(scrollYProgress, [0, 0.3], narrow ? [0, 0] : [0, -120])
+  const textScale = useTransform(scrollYProgress, [0, 0.3], reduce || narrow ? [1, 1] : [1, 1.12])
   const [markH, setMarkH] = useState(240)
   useEffect(() => {
     // Width changes only: iOS fires resize when the toolbar shows/hides, which made the logo jump.
@@ -222,11 +223,13 @@ export function CineHero() {
 const CAPTIONS = ['Every client.', 'Every session.', 'Every pound.']
 const CAPTION_GRADS = ['linear-gradient(90deg,#4f8dff,#22d3ee)', 'linear-gradient(90deg,#ff8a3d,#ffc24d)', 'linear-gradient(90deg,#2fe39a,#22d3ee)']
 
-function Caption({ text, i, p }: { text: string; i: number; p: MotionValue<number> }) {
+function Caption({ text, i, p, narrow }: { text: string; i: number; p: MotionValue<number>; narrow?: boolean }) {
   const a = 0.08 + i * 0.24
-  const opacity = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [0, 1, 1, i === CAPTIONS.length - 1 ? 1 : 0])
-  const y = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [40, 0, 0, i === CAPTIONS.length - 1 ? 0 : -40])
-  const blurPx = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [12, 0, 0, i === CAPTIONS.length - 1 ? 0 : 12])
+  // Phones: the first caption is already showing when the section scrolls in.
+  const first = narrow && i === 0
+  const opacity = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [first ? 1 : 0, 1, 1, i === CAPTIONS.length - 1 ? 1 : 0])
+  const y = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [first ? 0 : 40, 0, 0, i === CAPTIONS.length - 1 ? 0 : -40])
+  const blurPx = useTransform(p, [a, a + 0.06, a + 0.18, a + 0.24], [first ? 0 : 12, 0, 0, i === CAPTIONS.length - 1 ? 0 : 12])
   const blur = useTransform(blurPx, v => (v < 0.2 ? 'none' : `blur(${v}px)`))
   return (
     <motion.div style={{ opacity, y, filter: blur, position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center' }}>
@@ -240,9 +243,9 @@ export function ProductReveal() {
   const reduce = useReducedMotion()
   const narrow = useNarrow()
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const y = useTransform(p, [0, 0.3], reduce ? ['0vh', '0vh'] : narrow ? ['10vh', '4vh'] : ['38vh', '6vh'])
-  const rotateX = useTransform(p, [0, 0.35], reduce ? [0, 0] : [48, 0])
-  const scale = useTransform(p, [0, 0.35, 1], reduce ? [1, 1, 1] : [0.62, 0.92, 1.04])
+  const y = useTransform(p, [0, 0.3], reduce ? ['0vh', '0vh'] : narrow ? ['4vh', '4vh'] : ['38vh', '6vh'])
+  const rotateX = useTransform(p, [0, 0.35], reduce || narrow ? [0, 0] : [48, 0])
+  const scale = useTransform(p, [0, 0.35, 1], reduce ? [1, 1, 1] : narrow ? [1, 1, 1.04] : [0.62, 0.92, 1.04])
   // On phones the dashboard is visible as it scrolls in, so there's no black gap after the hero.
   const opacity = useTransform(p, [0, 0.1], narrow ? [1, 1] : [0, 1])
   const glow = useTransform(p, [0.1, 0.4], [0, 1])
@@ -252,7 +255,7 @@ export function ProductReveal() {
       <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', background: '#050607' }}>
         {/* Centred in the gap between the nav and the settled dashboard, not hugging the top */}
         <div style={{ position: 'absolute', top: 'calc(16.5vh - 14px)', left: 0, right: 0, height: 110, zIndex: 3 }}>
-          {CAPTIONS.map((c, i) => <Caption key={c} text={c} i={i} p={p} />)}
+          {CAPTIONS.map((c, i) => <Caption key={c} text={c} i={i} p={p} narrow={narrow} />)}
         </div>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', perspective: 1400, paddingTop: '14vh' }}>
           <motion.div style={{ opacity: glow, position: 'absolute', width: '80vw', height: '60vh', top: '30vh', borderRadius: '50%', background: 'radial-gradient(ellipse at 30% 50%, rgba(47,123,255,0.35), transparent 55%), radial-gradient(ellipse at 70% 50%, rgba(139,92,255,0.32), transparent 55%), radial-gradient(ellipse at 50% 70%, rgba(255,79,163,0.22), transparent 60%)', filter: 'blur(40px)' }} />
