@@ -4,6 +4,7 @@ import { SmoothScroll, Cursor, Magnetic, WordBand } from '@/components/Polish'
 import PricingSection from '@/components/PricingSection'
 import EmailCaptureSection from '@/components/EmailCaptureSection'
 import Footer from '@/components/Footer'
+import FilmSection from '@/components/FilmSection'
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Nav />
       <CineHero />
       <ProductReveal />
+      <FilmSection />
       <Statement />
       <BeforeAfter />
       <WordBand words={['Schedule', 'Track', 'Get paid', 'Grow']} />
