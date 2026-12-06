@@ -26,7 +26,7 @@ const SITE = 'https://www.doorway.org.uk'
 const STATS = [
   ['16–25', 'age of the young people Doorway supports'],
   ['Warwickshire', 'where Doorway works, from Nuneaton'],
-  ['0', 'young people without a safe home. That’s the goal.'],
+  ['3', 'ways Doorway helps: advice, support and accommodation'],
 ]
 
 export default function CommunityPage() {
