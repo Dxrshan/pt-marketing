@@ -5,7 +5,6 @@ import PricingSection from '@/components/PricingSection'
 import EmailCaptureSection from '@/components/EmailCaptureSection'
 import Footer from '@/components/Footer'
 import FilmSection from '@/components/FilmSection'
-import CommunitySection from '@/components/CommunitySection'
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
       <BigNumbers />
       <WordBand words={['Built for PTs', 'Made in the UK', 'No per-seat fees']} reverse />
       <PricingSection />
-      <CommunitySection />
       <EmailCaptureSection />
       <Footer />
     </main>

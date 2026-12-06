@@ -48,6 +48,7 @@ export default function Footer() {
     ] },
     { title: 'Company', links: [
       { label: 'Start free trial', href: '/#waitlist', onClick: toSignup },
+      { label: 'Community', href: '/community' },
       { label: 'Contact us', href: 'mailto:darshan.mashru@dnianalytics.com' },
     ] },
     { title: 'Legal', links: [
