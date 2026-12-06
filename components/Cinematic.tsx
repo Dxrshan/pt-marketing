@@ -205,6 +205,10 @@ export function CineHero() {
             <a href="#waitlist" className="btn-spectrum magnetic" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 30px', borderRadius: 999, fontSize: 16, textDecoration: 'none' }}>
               Start free trial <Icon name="arrow" size={17} />
             </a>
+            <a href="#film" className="magnetic" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 26px', borderRadius: 999, fontSize: 16, fontWeight: 600, textDecoration: 'none', color: '#f2f3f5', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+              Watch the film <span style={{ opacity: 0.55, fontWeight: 500 }}>35s</span>
+            </a>
           </div>
         </motion.div>
 
