@@ -77,7 +77,7 @@ export default function GivingBackPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <p style={{ fontSize: 18, lineHeight: 1.65, color: 'var(--text-muted)', marginTop: 22, maxWidth: 480 }}>
-                Our part: free data, reporting and automation help, so their team spends less time on admin and more time with young people.
+                Behind the scenes, we give our data and tech skills for free, so Doorway’s team spends less time on paperwork and more time with young people.
               </p>
             </Reveal>
           </div>
