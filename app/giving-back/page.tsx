@@ -44,10 +44,13 @@ export default function GivingBackPage() {
 
         <div style={{ position: 'relative', width: '100%', maxWidth: 1180, margin: '0 auto', padding: '160px 24px 110px' }}>
           <Reveal>
-            <div className="cm-lockup" style={{ display: 'inline-flex', alignItems: 'center', gap: 'clamp(18px, 2.4vw, 28px)' }}>
-              <BrandLogo height={30} />
-              <span aria-hidden="true" style={{ width: 1, height: 46, background: 'rgba(255,255,255,0.35)' }} />
-              <img src="/community/doorway-logo-dark.png" alt="Doorway: Advice, Support, Accommodation" style={{ height: 52, width: 'auto', display: 'block' }} />
+            <div className="cm-lockup" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 16, padding: '18px 30px 22px', borderRadius: 22, background: 'rgba(10,11,13,0.55)', border: '1px solid rgba(255,255,255,0.14)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', boxShadow: '0 20px 60px rgba(0,0,0,0.35)' }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>In partnership</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px, 2.4vw, 26px)' }}>
+                <BrandLogo height={34} />
+                <span aria-hidden="true" style={{ fontSize: 26, fontWeight: 300, color: 'rgba(255,255,255,0.55)', lineHeight: 1 }}>×</span>
+                <img src="/community/doorway-logo-dark.png" alt="Doorway: Advice, Support, Accommodation" style={{ height: 54, width: 'auto', display: 'block' }} />
+              </div>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
@@ -120,6 +123,9 @@ export default function GivingBackPage() {
       <style>{`
         @media (max-width: 860px) {
           .cm-split { grid-template-columns: 1fr !important; }
+          .cm-lockup { padding: 14px 18px 18px !important; }
+          .cm-lockup .brand-logo { height: 24px !important; width: 112px !important; }
+          .cm-lockup img[alt^="Doorway"] { height: 40px !important; }
           .cm-shade { background: linear-gradient(0deg, #050607 0%, rgba(5,6,7,0.75) 45%, rgba(5,6,7,0.35) 100%) !important; }
           .cm-stats { grid-template-columns: 1fr !important; }
         }
