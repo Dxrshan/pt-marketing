@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
-import { Reveal } from '@/components/fx'
+import { Reveal, Counter } from '@/components/fx'
 
 // Community partnership: Doorway, Nuneaton (registered charity 1176552).
 // Logo and photos are Doorway's own, used with their permission.
@@ -23,10 +23,13 @@ const BLUE = '#009bdd'
 const ORANGE = '#f39200'
 const SITE = 'https://www.doorway.org.uk'
 
-const STATS = [
-  ['16–25', 'age of the young people Doorway supports'],
-  ['Warwickshire', 'where Doorway works, from Nuneaton'],
-  ['2025', 'working together since'],
+// Figures from Doorway's own site: "Our Impact 2025/2026", "Our Finances"
+// (year ending 31 March 2025) and "About Us". Update when they publish new ones.
+const STATS: { value: number; suffix?: string; decimals?: number; label: string; count?: boolean }[] = [
+  { value: 1997, label: 'supporting young people in Warwickshire since', count: false },
+  { value: 33, label: 'young people secured and kept their own home in 2025/26' },
+  { value: 164, label: 'housing advice sessions to prevent homelessness in 2025/26' },
+  { value: 99.9, suffix: '%', decimals: 1, label: 'of Doorway’s spending goes on charitable work' },
 ]
 
 export default function GivingBackPage() {
@@ -87,16 +90,26 @@ export default function GivingBackPage() {
       {/* Stats + call to action */}
       <section style={{ padding: '0 24px 140px' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          <div className="cm-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-            {STATS.map(([v, l], i) => (
-              <Reveal key={v} delay={i * 0.08}>
-                <div style={{ padding: '44px 8px', textAlign: 'center' }}>
-                  <div style={{ fontSize: 'clamp(36px, 4.4vw, 56px)', fontWeight: 850, letterSpacing: '-0.04em', color: i === 2 ? ORANGE : '#fff' }}>{v}</div>
-                  <div style={{ fontSize: 14.5, color: 'var(--text-muted)', marginTop: 8 }}>{l}</div>
+          <Reveal>
+            <div style={{ textAlign: 'center', marginBottom: 28 }}>
+              <div className="eyebrow" style={{ display: 'inline-flex' }}>Doorway’s impact</div>
+            </div>
+          </Reveal>
+          <div className="cm-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+            {STATS.map((st, i) => (
+              <Reveal key={st.label} delay={i * 0.08}>
+                <div style={{ padding: '44px 16px', textAlign: 'center' }}>
+                  <div style={{ fontSize: 'clamp(40px, 4.6vw, 60px)', fontWeight: 850, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums', color: i === 0 ? '#fff' : i === 3 ? ORANGE : BLUE }}>
+                    {st.count === false ? st.value : <Counter to={st.value} suffix={st.suffix} decimals={st.decimals} />}
+                  </div>
+                  <div style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--text-muted)', marginTop: 10, maxWidth: 220, marginLeft: 'auto', marginRight: 'auto' }}>{st.label}</div>
                 </div>
               </Reveal>
             ))}
           </div>
+          <p style={{ textAlign: 'center', fontSize: 12.5, color: 'rgba(255,255,255,0.4)', marginTop: 16 }}>
+            Source: Doorway’s Our Impact 2025/26 and Our Finances reports.
+          </p>
 
           <Reveal delay={0.1}>
             <div style={{ textAlign: 'center', marginTop: 80 }}>
@@ -120,7 +133,7 @@ export default function GivingBackPage() {
           .cm-split { grid-template-columns: 1fr !important; }
           .cm-lockup img { height: 56px !important; }
           .cm-shade { background: linear-gradient(0deg, #050607 0%, rgba(5,6,7,0.75) 45%, rgba(5,6,7,0.35) 100%) !important; }
-          .cm-stats { grid-template-columns: 1fr !important; }
+          .cm-stats { grid-template-columns: 1fr 1fr !important; }
         }
       `}</style>
       <Footer />
