@@ -3,6 +3,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 import { Reveal } from '@/components/fx'
+import BrandLogo from '@/components/BrandLogo'
 
 // Community partnership: Doorway, Nuneaton (registered charity 1176552).
 // Logo and photos are Doorway's own, used with their permission.
@@ -39,13 +40,14 @@ export default function GivingBackPage() {
       <section style={{ position: 'relative', minHeight: '100svh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
         <img src="/community/doorway-band.webp" alt="" aria-hidden="true"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 30%' }} />
-        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(5,6,7,0.92) 0%, rgba(5,6,7,0.7) 40%, rgba(5,6,7,0.1) 75%), linear-gradient(0deg, #050607 0%, rgba(5,6,7,0) 35%)' }} />
+        <div className="cm-shade" aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(5,6,7,0.92) 0%, rgba(5,6,7,0.7) 40%, rgba(5,6,7,0.1) 75%), linear-gradient(0deg, #050607 0%, rgba(5,6,7,0) 35%)' }} />
 
         <div style={{ position: 'relative', width: '100%', maxWidth: 1180, margin: '0 auto', padding: '160px 24px 110px' }}>
           <Reveal>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14, padding: '10px 18px 10px 12px', borderRadius: 16, background: '#fff' }}>
-              <img src="/community/doorway-logo.png" alt="Doorway: Advice, Support, Accommodation" style={{ height: 44, width: 'auto', display: 'block' }} />
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#373a42', letterSpacing: '.02em' }}>× DNI Studios</span>
+            <div className="cm-lockup" style={{ display: 'inline-flex', alignItems: 'center', gap: 'clamp(18px, 2.4vw, 28px)' }}>
+              <BrandLogo height={30} />
+              <span aria-hidden="true" style={{ width: 1, height: 46, background: 'rgba(255,255,255,0.35)' }} />
+              <img src="/community/doorway-logo-dark.png" alt="Doorway: Advice, Support, Accommodation" style={{ height: 52, width: 'auto', display: 'block' }} />
             </div>
           </Reveal>
           <Reveal delay={0.08}>
@@ -118,6 +120,7 @@ export default function GivingBackPage() {
       <style>{`
         @media (max-width: 860px) {
           .cm-split { grid-template-columns: 1fr !important; }
+          .cm-shade { background: linear-gradient(0deg, #050607 0%, rgba(5,6,7,0.75) 45%, rgba(5,6,7,0.35) 100%) !important; }
           .cm-stats { grid-template-columns: 1fr !important; }
         }
       `}</style>
