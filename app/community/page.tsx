@@ -5,11 +5,12 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 import { Reveal } from '@/components/fx'
 
 // Community partnership: Doorway, Nuneaton (registered charity 1176552).
-// A real partner, named with the founder's say-so. Keep it short and factual.
+// Logo and photos are Doorway's own, used with their permission.
+// DRAFT: awaiting Doorway CEO sign-off before going live.
 
 export const metadata: Metadata = {
   title: 'Community: our partnership with Doorway, Nuneaton',
-  description: 'DNI Studios gives its data and automation skills free of charge to Doorway, a Nuneaton charity supporting young people facing homelessness.',
+  description: 'DNI Studios gives its data and automation skills free of charge to Doorway, a Nuneaton charity supporting young people aged 16 to 25 facing homelessness.',
   alternates: { canonical: '/community' },
   openGraph: {
     title: 'DNI Studios × Doorway, Nuneaton', url: '/community', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
@@ -17,7 +18,16 @@ export const metadata: Metadata = {
   },
 }
 
-const TAGS = ['Data insight', 'Compliance dashboard', 'Automation']
+// Doorway brand colours
+const BLUE = '#009bdd'
+const ORANGE = '#f39200'
+const SITE = 'https://www.doorway.org.uk'
+
+const STATS = [
+  ['16–25', 'age of the young people Doorway supports'],
+  ['Warwickshire', 'where Doorway works, from Nuneaton'],
+  ['£0', 'what we charge them. Ever.'],
+]
 
 export default function CommunityPage() {
   return (
@@ -25,45 +35,92 @@ export default function CommunityPage() {
       <BreadcrumbJsonLd name="Community" path="/community" />
       <Nav />
 
-      <section style={{ minHeight: '100svh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '140px 24px 100px', position: 'relative', overflow: 'hidden', textAlign: 'center' }}>
-        <div className="glow-orb glow-blue" style={{ width: 760, height: 760, top: '50%', left: '50%', transform: 'translate(-50%, -50%)', opacity: 0.22 }} />
+      {/* Hero: full-bleed photo */}
+      <section style={{ position: 'relative', minHeight: '100svh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+        <img src="/community/doorway-band.webp" alt="" aria-hidden="true"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 30%' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(5,6,7,0.92) 0%, rgba(5,6,7,0.7) 40%, rgba(5,6,7,0.1) 75%), linear-gradient(0deg, #050607 0%, rgba(5,6,7,0) 35%)' }} />
 
-        <div style={{ position: 'relative', maxWidth: 980 }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: 1180, margin: '0 auto', padding: '160px 24px 110px' }}>
           <Reveal>
-            <div className="eyebrow" style={{ marginBottom: 28, justifyContent: 'center' }}>Community partner</div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <h1 style={{ fontSize: 'clamp(54px, 10vw, 132px)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 0.95 }}>
-              <span className="steel-text">DNI</span>
-              <span style={{ color: 'var(--text-muted)', fontWeight: 300, margin: '0 0.18em' }}>×</span>
-              <span className="spectrum-text">Doorway</span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <p style={{ fontSize: 'clamp(18px, 2vw, 22px)', lineHeight: 1.55, color: 'var(--text-muted)', maxWidth: 600, margin: '32px auto 0' }}>
-              We give our skills free to Doorway, a Nuneaton charity helping young people facing homelessness.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.24}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginTop: 36 }}>
-              {TAGS.map(t => (
-                <span key={t} style={{ padding: '9px 18px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.03)', fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>{t}</span>
-              ))}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14, padding: '10px 18px 10px 12px', borderRadius: 16, background: '#fff' }}>
+              <img src="/community/doorway-logo.png" alt="Doorway: Advice, Support, Accommodation" style={{ height: 44, width: 'auto', display: 'block' }} />
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#373a42', letterSpacing: '.02em' }}>× DNI Studios</span>
             </div>
           </Reveal>
-
-          <Reveal delay={0.32}>
-            <a href="https://www.doorway.org.uk" target="_blank" rel="noopener noreferrer" className="btn-ghost"
-              style={{ display: 'inline-block', marginTop: 44, padding: '15px 28px', borderRadius: 999, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>
-              Visit Doorway →
-            </a>
+          <Reveal delay={0.08}>
+            <h1 style={{ fontSize: 'clamp(48px, 7.5vw, 104px)', fontWeight: 850, letterSpacing: '-0.045em', lineHeight: 0.98, marginTop: 34, maxWidth: 760, color: '#fff' }}>
+              Opening doors <span style={{ color: ORANGE }}>in Nuneaton.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p style={{ fontSize: 'clamp(18px, 1.8vw, 21px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.78)', maxWidth: 520, marginTop: 24 }}>
+              We’re proud to support Doorway, the local charity helping young people facing homelessness.
+            </p>
           </Reveal>
         </div>
       </section>
 
+      {/* Their mission, our part */}
+      <section style={{ padding: '120px 24px' }}>
+        <div className="cm-split" style={{ maxWidth: 1180, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(40px, 6vw, 90px)', alignItems: 'center' }}>
+          <Reveal>
+            <img src="/community/doorway-meet.webp" alt="A support worker meeting with young people" loading="lazy"
+              style={{ width: '100%', aspectRatio: '4 / 3.4', objectFit: 'cover', borderRadius: 28, display: 'block' }} />
+          </Reveal>
+          <div>
+            <Reveal>
+              <div style={{ width: 48, height: 4, borderRadius: 4, background: BLUE }} />
+              <p style={{ fontSize: 'clamp(28px, 3.2vw, 42px)', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.15, marginTop: 26, color: '#fff' }}>
+                Their mission is “to prevent youth homelessness.”
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p style={{ fontSize: 18, lineHeight: 1.65, color: 'var(--text-muted)', marginTop: 22, maxWidth: 480 }}>
+                Our part: free data, reporting and automation help, so their team spends less time on admin and more time with young people.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats + call to action */}
+      <section style={{ padding: '0 24px 140px' }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+          <div className="cm-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+            {STATS.map(([v, l], i) => (
+              <Reveal key={v} delay={i * 0.08}>
+                <div style={{ padding: '44px 8px', textAlign: 'center' }}>
+                  <div style={{ fontSize: 'clamp(36px, 4.4vw, 56px)', fontWeight: 850, letterSpacing: '-0.04em', color: i === 2 ? ORANGE : '#fff' }}>{v}</div>
+                  <div style={{ fontSize: 14.5, color: 'var(--text-muted)', marginTop: 8 }}>{l}</div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div style={{ textAlign: 'center', marginTop: 80 }}>
+              <p style={{ fontSize: 'clamp(24px, 2.6vw, 32px)', fontWeight: 750, letterSpacing: '-0.025em', color: '#fff' }}>
+                Want to help too?
+              </p>
+              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
+                <a href={SITE} target="_blank" rel="noopener noreferrer"
+                  style={{ padding: '15px 30px', borderRadius: 999, background: ORANGE, color: '#fff', fontWeight: 700, fontSize: 15.5, textDecoration: 'none' }}>
+                  Support Doorway →
+                </a>
+              </div>
+              <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 22 }}>Doorway is a registered charity, no. 1176552</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <style>{`
+        @media (max-width: 860px) {
+          .cm-split { grid-template-columns: 1fr !important; }
+          .cm-stats { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
       <Footer />
     </main>
   )
