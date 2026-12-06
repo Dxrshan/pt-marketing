@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: 'Features', href: '/features', section: 'features' },
   { label: 'Product', href: '/#story', section: 'story' },
   { label: 'Pricing', href: '/pricing', section: 'pricing' },
+  { label: 'Giving back', href: '/giving-back', section: 'giving-back' },
 ]
 
 export default function Nav() {

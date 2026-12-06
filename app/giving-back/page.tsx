@@ -9,11 +9,11 @@ import { Reveal } from '@/components/fx'
 // DRAFT: awaiting Doorway CEO sign-off before going live.
 
 export const metadata: Metadata = {
-  title: 'Community: our partnership with Doorway, Nuneaton',
+  title: 'Giving back: our partnership with Doorway, Nuneaton',
   description: 'DNI Studios gives its data and automation skills free of charge to Doorway, a Nuneaton charity supporting young people aged 16 to 25 facing homelessness.',
-  alternates: { canonical: '/community' },
+  alternates: { canonical: '/giving-back' },
   openGraph: {
-    title: 'DNI Studios × Doorway, Nuneaton', url: '/community', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
+    title: 'DNI Studios × Doorway, Nuneaton', url: '/giving-back', siteName: 'DNI Studios', type: 'website', locale: 'en_GB',
     images: [{ url: '/og-image.png?v=4', width: 1200, height: 630, alt: 'DNI Studios' }],
   },
 }
@@ -29,10 +29,10 @@ const STATS = [
   ['2025', 'working together since'],
 ]
 
-export default function CommunityPage() {
+export default function GivingBackPage() {
   return (
     <main style={{ background: '#050607' }}>
-      <BreadcrumbJsonLd name="Community" path="/community" />
+      <BreadcrumbJsonLd name="Giving back" path="/giving-back" />
       <Nav />
 
       {/* Hero: full-bleed photo */}
