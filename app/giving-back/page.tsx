@@ -69,7 +69,7 @@ export default function GivingBackPage() {
         <div className="cm-split" style={{ maxWidth: 1180, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(40px, 6vw, 90px)', alignItems: 'center' }}>
           <Reveal>
             <img src="/community/doorway-meet.webp" alt="A support worker meeting with young people" loading="lazy"
-              style={{ width: '100%', aspectRatio: '4 / 3.4', objectFit: 'cover', borderRadius: 28, display: 'block' }} />
+              style={{ width: '100%', aspectRatio: '16 / 8', objectFit: 'cover', objectPosition: '50% 60%', borderRadius: 28, display: 'block' }} />
           </Reveal>
           <div>
             <Reveal>
